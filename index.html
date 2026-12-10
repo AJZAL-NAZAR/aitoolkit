@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI/ML Tools & Frameworks MCQ test</title>
+<meta name="claude:search" content="An online exam portal with a 200-question bank on AI and ML tools and frameworks such as TensorFlow, PyTorch, scikit-learn, Keras, Hugging Face, JAX and MLOps, at basic, intermediate and advanced levels. Candidates register with name and email, pick level, topics and number of questions, and get a random draw with shuffled options in practice or timed exam mode, then a score dial, topic breakdown and answer review; an admin dashboard shows all attempts, topic accuracy and most-missed questions. Dark console header with colour-coded levels and an orange gauge needle; also a quiz app or test series.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: energetic exam console, confident and clear
+   IDEA: a lab instrument panel — dark console bands, a sweeping gauge needle, colour-coded levels
+   PICTURE: login gauge with framework tiles; live question card under a coloured 1..N scale; score dial at the end
+   COLOUR and TYPE: console #101318, aluminium #e9eaec, needle orange #ff4f00; levels teal #12a37a, blue #2f6bff, orange; Space Grotesk + Geist
+   LAYOUT: dark band on top of every view, working card below, side rail for navigator/filters; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#0d0f13);--card:light-dark(#ffffff,#181b21);--ink:light-dark(#0e0f11,#eceef1);--mute:light-dark(#5b6068,#9aa1aa);--line:light-dark(#d3d6da,#2a2e35);--deep:#101318;--deepink:#f1f2f4;--deepmute:#9aa1aa;--acc:#ff4f00;--l0:#12a37a;--l1:#2f6bff;--l2:#ff4f00;--ok:light-dark(#0a8a4c,#3ccf86);--bad:light-dark(#d0281f,#ff6b5e);--okbg:light-dark(#e2f6eb,#10291c);--badbg:light-dark(#fde8e6,#2f1614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Geist,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 18px;transition:transform .12s,border-color .15s,background .15s}
+button:active:not(:disabled){transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+button.dark{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=email],input[type=password],input[type=search],select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.band{background:var(--deep);color:var(--deepink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.lab{font-size:14px;color:var(--mute);margin:18px 0 8px;display:block;font-weight:500}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
+.hide{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.appbar{background:var(--deep);color:var(--deepink);border-bottom:1px solid #23272e}
+.appbar .wrap{padding-block:10px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:600;display:flex;align-items:center;gap:10px;font-size:17px}
+.who{margin-left:auto;font-size:14px;color:var(--deepmute);text-align:right}
+.who b{color:var(--deepink);font-weight:500}
+.appbar button{min-height:38px;padding:0 14px;font-size:14px;background:transparent;color:var(--deepink);border-color:#3a3f47}
+</style>
+<header class="appbar hide" id="appbar"><div class="wrap">
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#1d2129" stroke="#3a3f47"/><path d="M6 19a8 8 0 0 1 16 0" fill="none" stroke="#9aa1aa" stroke-width="1.6"/><path d="M14 19l5-7" stroke="#ff4f00" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="19" r="2" fill="#ff4f00"/></svg>AI/ML MCQ test</div>
+  <div class="who" id="whoTxt"></div>
+  <button type="button" id="logoutBtn">Log out</button>
+</div></header>
+
+<style>
+.login{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100vh}
+.lhero{background:var(--deep);color:var(--deepink);padding:clamp(28px,5vw,64px) max(4vw,20px);display:flex;flex-direction:column;justify-content:center;gap:22px;position:relative;overflow:hidden}
+.lhero h1{font-size:clamp(36px,5vw,56px);font-weight:700}
+.lhero h1 em{font-style:normal;color:var(--acc)}
+.lhero p{color:var(--deepmute);font-size:17px;max-width:50ch;margin:0}
+.gauge{width:100%;max-width:560px;height:auto;display:block}
+#needle{transform-origin:280px 210px;animation:sweep 3.2s cubic-bezier(.5,0,.2,1) both}
+@keyframes sweep{0%{transform:rotate(-80deg)}60%{transform:rotate(38deg)}80%{transform:rotate(24deg)}100%{transform:rotate(30deg)}}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tiles span{font-size:14px;padding:7px 12px;border-radius:10px;background:#1b1f26;border:1px solid #2c313a;color:#dfe2e6;animation:rise .5s both}
+.tiles span i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.lstats{display:flex;gap:28px;flex-wrap:wrap}
+.lstats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:34px;line-height:1}
+.lstats span{font-size:13px;color:var(--deepmute)}
+.lside{display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.lcard{width:100%;max-width:440px;animation:rise .5s .1s both}
+.lcard h2{font-size:28px;margin-bottom:4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin:18px 0 4px}
+.tabs button{border:0;min-height:40px;background:transparent;color:var(--mute);border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.lcard form .pri{width:100%;margin-top:18px;font-size:17px;min-height:50px}
+.mode{font-size:13px;color:var(--mute);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:860px){.login{grid-template-columns:minmax(0,1fr);min-height:0}.gauge{max-width:420px}}
+</style>
+<section id="vLogin" class="login">
+  <div class="lhero">
+    <h1>Test your <em>AI/ML</em> toolkit</h1>
+    <p>A 200-question bank on the frameworks and tools ML engineers use every day. Every attempt is a fresh random draw with shuffled options.</p>
+    <svg class="gauge" viewBox="0 0 560 250" aria-hidden="true">
+      <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#12a37a"/><stop offset=".5" stop-color="#2f6bff"/><stop offset="1" stop-color="#ff4f00"/></linearGradient></defs>
+      <path d="M90 210a190 190 0 0 1 380 0" fill="none" stroke="#1f242c" stroke-width="34" stroke-linecap="round"/>
+      <path d="M90 210a190 190 0 0 1 380 0" fill="none" stroke="url(#arcG)" stroke-width="10" stroke-linecap="round" opacity=".95"/>
+      <g id="gTicks"></g>
+      <text x="74" y="244" font-size="14" fill="#9aa1aa" font-family="Geist,sans-serif">Basic</text>
+      <text x="236" y="16" font-size="14" fill="#9aa1aa" font-family="Geist,sans-serif">Intermediate</text>
+      <text x="436" y="244" font-size="14" fill="#9aa1aa" font-family="Geist,sans-serif">Advanced</text>
+      <g id="needle"><path d="M280 210L276 70l4-14 4 14z" fill="#ff4f00"/></g>
+      <circle cx="280" cy="210" r="16" fill="#1d2129" stroke="#ff4f00" stroke-width="3"/>
+    </svg>
+    <div class="tiles" id="tiles"></div>
+    <div class="lstats"><div><b>200</b><span>questions</span></div><div><b>9</b><span>topics</span></div><div><b>3</b><span>levels</span></div></div>
+  </div>
+  <div class="lside">
+    <div class="panel lcard">
+      <h2>Register to take the test</h2>
+      <p class="hint" style="font-size:15px">New here? Enter your name and email to register. Coming back? Use the same email.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabS" aria-selected="true">Candidate</button>
+        <button type="button" role="tab" id="tabA" aria-selected="false">Admin</button>
+      </div>
+      <form id="fStudent">
+        <label class="lab" for="lName">Full name</label>
+        <input type="text" id="lName" autocomplete="name" required>
+        <label class="lab" for="lMail">Email address</label>
+        <input type="email" id="lMail" autocomplete="email" inputmode="email" required>
+        <p class="err" id="sErr" role="alert"></p>
+        <button class="pri" type="submit">Register &amp; continue →</button>
+      </form>
+      <form id="fAdmin" class="hide">
+        <label class="lab" for="lPw">Admin password</label>
+        <input type="password" id="lPw" autocomplete="current-password" required>
+        <p class="err" id="aErr" role="alert"></p>
+        <button class="pri" type="submit" id="aBtn">Open dashboard</button>
+      </form>
+      <p class="mode" id="modeNote"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.hband .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(22px,3.5vw,40px)}
+.hband h2{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+.hband p{color:var(--deepmute);margin:8px 0 0}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hstats div{background:#1b1f26;border:1px solid #2c313a;border-radius:14px;padding:14px}
+.hstats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;line-height:1.1}
+.hstats span{font-size:13px;color:var(--deepmute)}
+.spark{grid-column:1/-1;height:46px;width:100%}
+.setup{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.step{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.step i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lv{text-align:left;padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;border-width:2px;position:relative;overflow:hidden}
+.lv b{font-family:"Space Grotesk",sans-serif;font-size:26px;line-height:1}
+.lv span{font-size:14px;color:var(--mute)}
+.lv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c)}
+.lv[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
+.opts2{display:flex;flex-wrap:wrap;gap:8px}
+.opts2 button{flex:1 1 70px}
+.opts2 button[aria-pressed=true],.modes button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes button{text-align:left;padding:14px;display:flex;gap:12px;align-items:flex-start;min-height:84px}
+.modes svg{flex:none;margin-top:2px}
+.modes b{display:block}.modes span{font-size:13px;color:var(--mute)}
+.tops{display:flex;flex-wrap:wrap;gap:8px}
+.tops button{min-height:38px;font-size:14px;padding:0 12px;border-radius:99px}
+.tops button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--c)}
+.tops button[aria-pressed=false]{opacity:.5}
+.tops button[aria-pressed=true]{border-color:var(--c)}
+.go{width:100%;margin-top:20px;font-size:18px;min-height:56px}
+.pool{font-size:14px;color:var(--mute);margin-top:10px;text-align:center}
+.resume{margin-top:14px;font-size:14px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line))}
+.resume button{min-height:36px;margin-top:6px}
+.hist h3{font-size:19px;margin:0 0 12px}
+.hr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.hr .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;color:#fff}
+.hr span{font-size:13px;color:var(--mute)}
+.hr b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{color:var(--mute);font-size:15px}
+@media(max-width:900px){.hband .wrap,.setup{grid-template-columns:minmax(0,1fr)}.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.modes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vStart" class="hide">
+  <div class="band hband"><div class="wrap">
+    <div><h2 id="hello">Ready when you are</h2><p>Every test is a fresh random draw from the 200-question bank, with answer options shuffled too.</p></div>
+    <div class="hstats" id="hstats"></div>
+  </div></div>
+  <div class="wrap setup">
+    <form class="panel" id="setup">
+      <p class="step"><i>1</i>Level</p>
+      <div class="lvls" id="lvSeg">
+        <button type="button" class="lv" data-v="all" aria-pressed="true" style="--c:var(--ink)"><b>200</b><span>Mixed levels</span></button>
+        <button type="button" class="lv" data-v="0" aria-pressed="false" style="--c:var(--l0)"><b>70</b><span>Basic</span></button>
+        <button type="button" class="lv" data-v="1" aria-pressed="false" style="--c:var(--l1)"><b>70</b><span>Intermediate</span></button>
+        <button type="button" class="lv" data-v="2" aria-pressed="false" style="--c:var(--l2)"><b>60</b><span>Advanced</span></button>
+      </div>
+      <p class="step" style="margin-top:24px"><i>2</i>Topics</p>
+      <div class="tops" id="topSeg"></div>
+      <p class="hint">Tap a topic to leave it out. <button type="button" id="topAll" style="min-height:30px;padding:0 10px;font-size:13px;margin-left:4px">Select all</button></p>
+      <p class="step" style="margin-top:24px"><i>3</i>Number of questions</p>
+      <div class="opts2" id="cntSeg">
+        <button type="button" data-v="10" aria-pressed="false">10</button>
+        <button type="button" data-v="25" aria-pressed="true">25</button>
+        <button type="button" data-v="50" aria-pressed="false">50</button>
+        <button type="button" data-v="100" aria-pressed="false">100</button>
+        <button type="button" data-v="0" aria-pressed="false">All</button>
+      </div>
+      <p class="step" style="margin-top:24px"><i>4</i>Mode</p>
+      <div class="modes" id="modeSeg">
+        <button type="button" data-v="practice" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="var(--l0)" stroke-width="2"/><path d="M8 13.5l3.2 3.2L18.5 9" fill="none" stroke="var(--l0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Practice</b><span>Instant answer and explanation, streak counter</span></div></button>
+        <button type="button" data-v="exam" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="14" r="10" fill="none" stroke="var(--acc)" stroke-width="2"/><path d="M13 14V8.5M10 2h6" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>Timed exam</b><span id="examHint">Countdown, answers shown after submit</span></div></button>
+      </div>
+      <button class="pri go" type="submit" id="goBtn">Start test</button>
+      <p class="pool" id="pool"></p>
+      <div class="resume hide" id="resumeBox">You have an unfinished attempt.<br><button type="button" id="resumeBtn" class="dark">Resume it</button></div>
+    </form>
+    <div class="panel hist"><h3>My results</h3><div id="myHist"></div></div>
+  </div>
+</section>
+
+<style>
+.qbar{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--deepink)}
+.qbar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.read{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.read b{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;color:var(--deepmute);margin-left:5px}
+.streak{display:inline-flex;align-items:center;gap:6px;color:#ffb38a}
+.streak.hot b{color:#ff8a4d}
+.timer{display:flex;align-items:center;gap:8px}
+.timer svg{flex:none}
+.timer.low b{color:#ff6b5e}
+.quit{margin-left:auto;background:transparent;color:var(--deepink);border-color:#3a3f47;min-height:38px}
+.scale{flex:1 1 100%;position:relative;height:24px}
+.scale .ticks{position:absolute;inset:8px 0 0;display:flex;gap:2px}
+.scale .ticks i{flex:1;height:10px;background:#2a2f37;border-radius:2px;transition:background .2s}
+.scale .ticks i.a{background:#c9ccd1}.scale .ticks i.ok{background:#3ccf86}.scale .ticks i.bad{background:#ff6b5e}
+.ptr{position:absolute;top:0;width:3px;height:24px;background:var(--acc);border-radius:2px;transition:left .25s}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.qc.lvc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.anim{animation:rise .28s both}
+.meta{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:14px;flex-wrap:wrap}
+.meta .chip.lvl{border-color:var(--c);color:var(--c);font-weight:600}
+.flag{margin-left:auto;min-height:36px;padding:0 12px;font-size:14px}
+.flag[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.qt{font-family:"Space Grotesk",sans-serif;font-size:clamp(21px,2.5vw,28px);font-weight:500;line-height:1.28;margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:13px 16px;min-height:58px;border-radius:14px;width:100%;border-width:1.5px}
+.opt .k{flex:none;width:32px;height:32px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px;font-family:"Space Grotesk",sans-serif}
+.opt .t{padding-top:4px}
+.opt:hover:not(:disabled){border-color:var(--ink);transform:translateX(3px)}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt.sel .k{background:var(--ink);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt.ok.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.02)}}
+.opt:disabled{cursor:default;opacity:1}
+.exp{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:15px;animation:rise .25s both}
+.exp.good{background:var(--okbg)}.exp.poor{background:var(--badbg)}
+.exp b{display:block;margin-bottom:3px}
+.nav{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.nav .sp{flex:1}
+.side{position:sticky;top:110px}
+.side h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;max-height:50vh;overflow:auto;padding:3px}
+.grid button{min-height:38px;padding:0;font-size:13px;font-variant-numeric:tabular-nums;border-radius:9px}
+.grid .a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid .ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.grid .bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.grid .fl{box-shadow:inset 0 -4px 0 var(--acc)}
+.grid .cur{outline:2px solid var(--acc);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute);margin:12px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.side .pri{width:100%}
+.keys{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.side{position:static}.grid{max-height:none}}
+@media(max-width:520px){.read{gap:16px}.read span{display:none}.read .ansd{display:none}}
+</style>
+<section id="vQuiz" class="hide">
+  <div class="qbar"><div class="wrap">
+    <div class="read">
+      <div><b id="rPos">1/25</b><span>question</span></div>
+      <div class="ansd"><b id="rAns">0</b><span>answered</span></div>
+      <div id="rScoreBox"><b id="rScore">0</b><span>correct</span></div>
+      <div id="rStreakBox" class="streak"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1c1 3.5 5.5 5 5.5 10A5.5 5.5 0 0 1 2.5 11c0-2.6 1.6-4 2.6-5 .2 1.8 1 2.8 2 3.2C7.6 6.6 6.8 4 8 1z" fill="#ff8a4d"/></svg><b id="rStreak">0</b><span>streak</span></div>
+      <div class="timer" id="rTimeBox"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#2a2f37" stroke-width="3"/><circle id="tRing" cx="11" cy="11" r="9" fill="none" stroke="#ff4f00" stroke-width="3" stroke-dasharray="56.5" stroke-dashoffset="0" transform="rotate(-90 11 11)"/></svg><b id="rTime">0:00</b><span>left</span></div>
+    </div>
+    <button class="quit" id="quitBtn" type="button">Exit</button>
+    <div class="scale" aria-hidden="true"><div class="ticks" id="ticks"></div><div class="ptr" id="ptr"></div></div>
+  </div></div>
+  <div class="wrap body">
+    <article class="qc lvc" id="qCard" aria-live="polite">
+      <div class="meta"><span id="qNum"></span><span class="chip lvl" id="qLvl"></span><span class="chip" id="qTop"></span><button type="button" class="flag" id="flagBtn" aria-pressed="false">Mark for review</button></div>
+      <p class="qt" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="exp hide" id="exp"></div>
+      <div class="nav">
+        <button type="button" id="prevBtn">← Previous</button>
+        <span class="sp"></span>
+        <button type="button" id="clearBtn">Clear</button>
+        <button type="button" class="dark" id="nextBtn">Next →</button>
+      </div>
+    </article>
+    <aside class="side"><div class="qc">
+      <h3>Question navigator</h3>
+      <div class="grid" id="grid"></div>
+      <div class="legend" id="legend"></div>
+      <button type="button" class="pri" id="submitBtn">Submit test</button>
+      <p class="keys">Keys: A–D answer · ← → move · F mark</p>
+    </div></aside>
+  </div>
+</section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:30}
+.dlg .panel{max-width:440px;width:100%;animation:rise .2s both}
+.dlg h2{font-size:23px;margin-bottom:8px}
+.dlg p{color:var(--mute);margin:0 0 18px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+</style>
+<div class="dlg hide" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="panel"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="row"><button type="button" id="dlgNo">Cancel</button><button type="button" class="pri" id="dlgYes">Confirm</button></div></div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+
+<style>
+.rband .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(24px,4vw,44px)}
+.dial{width:clamp(180px,24vw,240px);aspect-ratio:1;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dial .val b{font-family:"Space Grotesk",sans-serif;font-size:clamp(44px,6vw,60px);line-height:1}
+.dial .val span{display:block;font-size:14px;color:var(--deepmute)}
+#dArc{transition:stroke-dashoffset 1.3s cubic-bezier(.3,.7,.2,1)}
+.rinfo .badge{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;padding:5px 14px;border-radius:99px;margin-bottom:12px}
+.rinfo h2{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+.rinfo p{color:var(--deepmute);margin:8px 0 18px}
+.rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px}
+.rstats div{background:#1b1f26;border:1px solid #2c313a;border-radius:14px;padding:12px}
+.rstats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;white-space:nowrap}
+.rstats span{font-size:13px;color:var(--deepmute)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.rgrid h3{font-size:19px;margin-bottom:14px}
+.bars{display:grid;gap:12px}
+.br{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.br .tr{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.br .tr i{display:block;height:100%;background:var(--c,var(--acc));border-radius:6px;width:0;transition:width 1s .2s}
+.br b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.saved{font-size:14px;margin-top:14px;color:var(--mute)}
+.rvh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:30px 0 14px}
+.rvh h2{font-size:27px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ri{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.ri.ok{border-left-color:var(--ok)}.ri.bad{border-left-color:var(--bad)}.ri.skip{border-left-color:var(--mute)}
+.ri h3{font-family:Geist,sans-serif;font-size:16px;font-weight:500;line-height:1.4;margin-bottom:8px}
+.ri .tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.ri p{margin:4px 0;font-size:15px}
+.ri .y{color:var(--bad)}.ri .c{color:var(--ok)}.ri .e{color:var(--mute)}
+@media(max-width:760px){.rband .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.rstats{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,110px) minmax(0,1fr) 56px}}
+</style>
+<section id="vRes" class="hide">
+  <div class="band rband"><div class="wrap">
+    <div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#232831" stroke-width="18"/><circle id="dArc" cx="100" cy="100" r="86" fill="none" stroke="#ff4f00" stroke-width="18" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4"/></svg><div class="val"><div><b id="dPct">0%</b><span id="dSc"></span></div></div></div>
+    <div class="rinfo"><span class="badge" id="badge"></span><h2 id="rHead"></h2><p id="who"></p><div class="rstats" id="stats"></div></div>
+  </div></div>
+  <div class="wrap">
+    <div class="rgrid">
+      <div class="panel"><h3>By level</h3><div class="bars" id="lvBars"></div>
+        <div class="acts">
+          <button type="button" class="pri" id="retryWrong">Retry wrong &amp; skipped</button>
+          <button type="button" id="retryNew">New random test</button>
+          <button type="button" id="homeBtn">Home</button>
+        </div>
+        <p class="saved" id="savedNote"></p>
+      </div>
+      <div class="panel"><h3>By topic</h3><div class="bars" id="tpBars"></div></div>
+    </div>
+    <div class="rvh"><h2>Answer review</h2>
+      <div class="seg" id="rvSeg"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="bad" aria-pressed="false">Wrong</button><button type="button" data-v="skip" aria-pressed="false">Skipped</button><button type="button" data-v="ok" aria-pressed="false">Correct</button></div>
+    </div>
+    <div id="rvList"></div>
+  </div>
+</section>
+
+<style>
+.aband .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-block:clamp(22px,3.5vw,38px)}
+.aband h2{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+.aband .src{font-size:14px;color:var(--deepmute);margin:6px 0 0}
+.aband .acts{margin:0}
+.aband .acts button{background:transparent;color:var(--deepink);border-color:#3a3f47}
+.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:4px solid var(--c)}
+.kpi b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.acols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.acols .rail{display:grid;gap:18px}
+.filt{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--acc)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:nth-child(3){overflow-wrap:anywhere}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;font-weight:600}
+.pf.p{background:var(--okbg);color:var(--ok)}.pf.f{background:var(--badbg);color:var(--bad)}
+.miss h3,.tacc h3{font-size:18px;margin-bottom:4px}
+.miss ol{list-style:none;margin:0;padding:0}
+.miss li{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.miss b{text-align:right;color:var(--bad);font-variant-numeric:tabular-nums}
+.miss .tr{grid-column:1/-1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}.miss .tr i{display:block;height:100%;background:var(--bad)}
+.tacc .br{grid-template-columns:minmax(0,130px) minmax(0,1fr) 46px;font-size:14px}
+@media(max-width:1000px){.acols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.filt{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<section id="vAdmin" class="hide">
+  <div class="band aband"><div class="wrap">
+    <div><h2>Results dashboard</h2><p class="src" id="aSrc"></p></div>
+    <div class="acts">
+      <button type="button" id="aRefresh">Refresh</button>
+      <button type="button" id="aCsv">Download CSV</button>
+      <button type="button" id="aCopy">Copy CSV</button>
+      <button type="button" id="aClear" class="hide">Clear device results</button>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="kpi" id="aKpi"></div>
+    <div class="acols">
+      <div class="panel">
+        <div class="filt">
+          <input type="search" id="aQ" placeholder="Search name or email" aria-label="Search">
+          <select id="aSec" aria-label="Level"><option value="">All levels</option><option>Mixed</option><option>Basic</option><option>Intermediate</option><option>Advanced</option><option>Retry</option></select>
+          <select id="aMode" aria-label="Mode"><option value="">All modes</option><option>Practice</option><option>Timed exam</option></select>
+        </div>
+        <div class="scroll"><table class="stack"><thead><tr id="aHead"></tr></thead><tbody id="aBody"></tbody></table></div>
+      </div>
+      <div class="rail">
+        <div class="panel tacc"><h3>Accuracy by topic</h3><p class="hint" style="margin-bottom:12px">Across all filtered attempts.</p><div class="bars" id="aTop"></div></div>
+        <div class="panel miss"><h3>Most-missed questions</h3><p class="hint" style="margin-bottom:8px">Share of attempts that got each one wrong or skipped it.</p><ol id="aMiss"></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ======================================================================
+   EDIT THESE SETTINGS BEFORE PUBLISHING
+   ADMIN_PASSWORD  – used only when SHEET_URL is empty (results on this device).
+                     With SHEET_URL set, the admin password is checked by the
+                     Google Apps Script instead (ADMIN_KEY in Code.gs).
+   SHEET_URL       – your Google Apps Script web-app URL (see README). Leave ""
+                     to keep results only in each browser.
+   ====================================================================== */
+const CONFIG={
+  ADMIN_PASSWORD:"Admin@2026",
+  SHEET_URL:"",
+  PASS_MARK:60,
+  SECONDS_PER_QUESTION:54
+};
+</script>
+<script>
+{
+const Q=[{"q": "Which organisation originally developed TensorFlow?", "o": ["Meta AI", "Google Brain", "Microsoft Research", "OpenAI"], "a": 1, "e": "TensorFlow was developed by the Google Brain team and open-sourced in 2015.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "PyTorch was originally developed by which research lab?", "o": ["Google DeepMind", "Amazon AI", "Meta AI (Facebook AI Research)", "IBM Research"], "a": 2, "e": "PyTorch came out of Facebook AI Research (now Meta AI). It is now governed by the PyTorch Foundation under the Linux Foundation.", "l": 0, "t": "PyTorch"}, {"q": "Scikit-learn is best suited for:", "o": ["Training large deep neural networks on GPUs", "Classical machine learning (regression, classification, clustering) on tabular data", "Building web applications", "Rendering 3D graphics"], "a": 1, "e": "Scikit-learn focuses on classical ML algorithms and preprocessing for tabular data. It does not provide GPU deep learning.", "l": 0, "t": "scikit-learn"}, {"q": "What is Keras?", "o": ["A database engine", "A high-level API for building and training neural networks", "A data visualisation library", "A GPU driver"], "a": 1, "e": "Keras is a high-level neural network API. It is bundled with TensorFlow as tf.keras, and Keras 3 can also run on JAX and PyTorch.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "What is the core data structure in PyTorch?", "o": ["DataFrame", "ndarray", "torch.Tensor", "Series"], "a": 2, "e": "torch.Tensor is PyTorch's multi-dimensional array. It supports GPU acceleration and automatic differentiation.", "l": 0, "t": "PyTorch"}, {"q": "In scikit-learn, which method trains a model on data?", "o": ["train()", "fit()", "learn()", "run()"], "a": 1, "e": "All scikit-learn estimators share a consistent API: fit() trains, predict() predicts, and transform() transforms.", "l": 0, "t": "scikit-learn"}, {"q": "In scikit-learn, which method generates predictions from a trained model?", "o": ["predict()", "output()", "infer()", "evaluate()"], "a": 0, "e": "predict() returns predicted labels or values. Classifiers also offer predict_proba() for class probabilities.", "l": 0, "t": "scikit-learn"}, {"q": "Which scikit-learn function splits data into training and test sets?", "o": ["split_data()", "data_split()", "train_test_split()", "kfold_split()"], "a": 2, "e": "train_test_split() lives in sklearn.model_selection and randomly splits arrays into train and test subsets.", "l": 0, "t": "scikit-learn"}, {"q": "The main array object in NumPy is called:", "o": ["list", "ndarray", "Tensor", "matrix_obj"], "a": 1, "e": "NumPy's ndarray is an N-dimensional array of fixed type. Most ML libraries accept ndarrays as input.", "l": 0, "t": "Data stack & tools"}, {"q": "Which Pandas object represents two-dimensional tabular data?", "o": ["Series", "Panel", "DataFrame", "Index"], "a": 2, "e": "A DataFrame is a 2-D labelled table of rows and columns. A Series is 1-D.", "l": 0, "t": "Data stack & tools"}, {"q": "Which library is primarily used to create plots and charts in Python?", "o": ["Matplotlib", "Requests", "Flask", "PyTest"], "a": 0, "e": "Matplotlib is the foundational Python plotting library. Seaborn is built on top of it.", "l": 0, "t": "Data stack & tools"}, {"q": "Which programming language is the primary interface for TensorFlow, PyTorch and scikit-learn?", "o": ["Java", "R", "Python", "JavaScript"], "a": 2, "e": "All three are used primarily through Python. Performance-critical parts are written in C/C++/CUDA.", "l": 0, "t": "Data stack & tools"}, {"q": "Which scikit-learn class performs clustering?", "o": ["LinearRegression", "KMeans", "LogisticRegression", "SVC"], "a": 1, "e": "KMeans (sklearn.cluster) is an unsupervised algorithm that groups data into k clusters.", "l": 0, "t": "scikit-learn"}, {"q": "LinearRegression is imported from which scikit-learn module?", "o": ["sklearn.tree", "sklearn.cluster", "sklearn.linear_model", "sklearn.svm"], "a": 2, "e": "from sklearn.linear_model import LinearRegression. The same module also contains LogisticRegression, Ridge and Lasso.", "l": 0, "t": "scikit-learn"}, {"q": "In Keras, which method sets the optimizer, loss and metrics before training?", "o": ["build()", "compile()", "configure()", "setup()"], "a": 1, "e": "model.compile(optimizer=..., loss=..., metrics=[...]) must be called before model.fit().", "l": 0, "t": "TensorFlow & Keras"}, {"q": "A Keras Sequential model is:", "o": ["A model with multiple inputs and outputs", "A linear stack of layers, each with one input and one output", "A recurrent neural network only", "A model that cannot be trained"], "a": 1, "e": "Sequential suits simple layer stacks. Use the Functional API or subclassing for branching or multi-input models.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "Which of these is a gradient-boosting library?", "o": ["XGBoost", "NumPy", "Seaborn", "BeautifulSoup"], "a": 0, "e": "XGBoost, LightGBM and CatBoost are popular gradient-boosted decision tree libraries.", "l": 0, "t": "Boosting"}, {"q": "Jupyter Notebook is best described as:", "o": ["A deep learning framework", "An interactive environment that mixes code, output and text", "A database", "A compiler"], "a": 1, "e": "Jupyter notebooks let you run code cell by cell and see output inline. That makes them popular for experimentation and teaching.", "l": 0, "t": "Data stack & tools"}, {"q": "The Hugging Face Transformers library mainly provides:", "o": ["Database connectors", "Pretrained transformer models for NLP, vision and audio", "Spreadsheet tools", "Web servers"], "a": 1, "e": "Transformers gives access to thousands of pretrained models (BERT, GPT-style, ViT, Whisper and others) with a unified API.", "l": 0, "t": "Hugging Face & NLP"}, {"q": "How do you move a PyTorch tensor x to a GPU?", "o": ["x.gpu()", "x.to('cuda')", "x.move('gpu')", "torch.gpu(x)"], "a": 1, "e": "x.to('cuda') or x.cuda() moves the tensor to the GPU. The model and data must be on the same device.", "l": 0, "t": "PyTorch"}, {"q": "Which scikit-learn class rescales features to zero mean and unit variance?", "o": ["MinMaxScaler", "StandardScaler", "Normalizer", "LabelEncoder"], "a": 1, "e": "StandardScaler computes z = (x - mean) / std. MinMaxScaler instead scales features to a fixed range such as [0, 1].", "l": 0, "t": "scikit-learn"}, {"q": "Which function computes the fraction of correct predictions in scikit-learn?", "o": ["mean_squared_error", "r2_score", "accuracy_score", "silhouette_score"], "a": 2, "e": "accuracy_score(y_true, y_pred) returns correct predictions divided by total predictions.", "l": 0, "t": "scikit-learn"}, {"q": "OpenCV is primarily used for:", "o": ["Computer vision and image processing", "Natural language processing", "Database management", "Audio mixing"], "a": 0, "e": "OpenCV (Open Source Computer Vision Library) handles images and video: reading, transforming, detecting features and more.", "l": 0, "t": "Data stack & tools"}, {"q": "In PyTorch, custom neural networks are built by subclassing:", "o": ["torch.Model", "nn.Module", "nn.Layer", "torch.Network"], "a": 1, "e": "Custom models subclass torch.nn.Module and define layers in __init__ and computation in forward().", "l": 0, "t": "PyTorch"}, {"q": "Which activation function is most commonly used in hidden layers of deep networks?", "o": ["ReLU", "Step function", "Identity", "Sign"], "a": 0, "e": "ReLU(x) = max(0, x) is cheap to compute and reduces the vanishing-gradient problem compared with sigmoid or tanh.", "l": 0, "t": "ML & DL concepts"}, {"q": "Which loss function is standard for multi-class classification?", "o": ["Mean squared error", "Cross-entropy loss", "Hinge loss only", "Mean absolute error"], "a": 1, "e": "Cross-entropy measures the gap between predicted class probabilities and the true labels.", "l": 0, "t": "ML & DL concepts"}, {"q": "In neural network training, an 'epoch' is:", "o": ["One update of the weights", "One complete pass through the entire training dataset", "One layer of the network", "The learning rate"], "a": 1, "e": "An epoch is one full pass over the training data. It consists of many iterations, one per batch.", "l": 0, "t": "ML & DL concepts"}, {"q": "'Batch size' refers to:", "o": ["The number of layers in the model", "The number of training samples processed before one weight update", "The total dataset size", "The number of epochs"], "a": 1, "e": "Each batch produces one gradient update. Larger batches give smoother gradients but use more memory.", "l": 0, "t": "ML & DL concepts"}, {"q": "What is the output of torch.tensor([1, 2, 3]).shape?", "o": ["torch.Size([1, 3])", "torch.Size([3])", "(3, 1)", "3"], "a": 1, "e": "A 1-D tensor with three elements has shape torch.Size([3]).", "l": 0, "t": "PyTorch"}, {"q": "Which scikit-learn class implements a decision tree for classification?", "o": ["DecisionTreeRegressor", "DecisionTreeClassifier", "TreeModel", "RandomTree"], "a": 1, "e": "DecisionTreeClassifier (sklearn.tree) is for classification. DecisionTreeRegressor is for regression.", "l": 0, "t": "scikit-learn"}, {"q": "Google Colab is:", "o": ["A paid-only desktop IDE", "A hosted Jupyter notebook service with free-tier GPU/TPU access", "A deep learning framework", "A version-control system"], "a": 1, "e": "Colab runs notebooks in the cloud and offers limited free GPU/TPU time. It is widely used for learning and prototyping.", "l": 0, "t": "Data stack & tools"}, {"q": "In Keras 3, which file extension is recommended when saving a whole model with model.save()?", "o": [".pt", ".keras", ".pkl", ".onnx"], "a": 1, "e": "Keras 3 uses the native .keras format. .h5 is legacy, and .pt is PyTorch's convention.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "Overfitting occurs when a model:", "o": ["Performs poorly on both training and test data", "Performs very well on training data but poorly on unseen data", "Trains too slowly", "Has too few parameters"], "a": 1, "e": "An overfit model memorises noise in the training data instead of general patterns, so it fails to generalise.", "l": 0, "t": "ML & DL concepts"}, {"q": "Which pip command installs scikit-learn?", "o": ["pip install sklearn-core", "pip install scikit-learn", "pip install scikit", "pip install sk-learn"], "a": 1, "e": "The package name is scikit-learn, but it is imported as sklearn. The old 'sklearn' pip package is deprecated.", "l": 0, "t": "scikit-learn"}, {"q": "TensorBoard is mainly used to:", "o": ["Write SQL queries", "Visualise training metrics, graphs and histograms", "Deploy websites", "Label images"], "a": 1, "e": "TensorBoard displays loss and accuracy curves, model graphs and embeddings. PyTorch supports it too through torch.utils.tensorboard.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "Why do we call optimizer.zero_grad() in a PyTorch training loop?", "o": ["To reset model weights to zero", "To clear gradients, because PyTorch accumulates them by default", "To set the learning rate to zero", "To free GPU memory permanently"], "a": 1, "e": "PyTorch adds new gradients to .grad on every backward(). Without zeroing, gradients from earlier batches would mix into the current update.", "l": 1, "t": "PyTorch"}, {"q": "What does loss.backward() do in PyTorch?", "o": ["Updates the weights", "Computes gradients of the loss with respect to parameters via autograd", "Reverses the dataset order", "Saves the model"], "a": 1, "e": "backward() runs reverse-mode autodiff and fills .grad. optimizer.step() then updates the weights.", "l": 1, "t": "PyTorch"}, {"q": "What does model.eval() do in PyTorch?", "o": ["Disables gradient computation", "Switches layers such as Dropout and BatchNorm to inference behaviour", "Evaluates accuracy automatically", "Freezes all weights permanently"], "a": 1, "e": "eval() changes the behaviour of Dropout and BatchNorm only. It does NOT disable autograd, so torch.no_grad() is still needed for that.", "l": 1, "t": "PyTorch"}, {"q": "What is the main purpose of the torch.no_grad() context manager?", "o": ["Speed up training by skipping the loss", "Disable gradient tracking to save memory and compute during inference", "Reset gradients", "Enable mixed precision"], "a": 1, "e": "Inside no_grad(), operations are not recorded for autograd. This reduces memory use during evaluation and inference.", "l": 1, "t": "PyTorch"}, {"q": "Which is NOT a responsibility of PyTorch's DataLoader?", "o": ["Batching samples", "Shuffling data", "Loading data in parallel with worker processes", "Computing the model's loss"], "a": 3, "e": "DataLoader handles batching, shuffling and parallel loading. Loss is computed in the training loop.", "l": 1, "t": "PyTorch"}, {"q": "A custom torch.utils.data.Dataset (map-style) must implement:", "o": ["fit() and predict()", "__len__() and __getitem__()", "forward() and backward()", "load() and save()"], "a": 1, "e": "__len__ returns the dataset size and __getitem__ returns one sample for a given index.", "l": 1, "t": "PyTorch"}, {"q": "What is a key benefit of scikit-learn's Pipeline?", "o": ["It makes models run on GPUs", "It chains preprocessing and the estimator so cross-validation does not leak data", "It automatically chooses the best algorithm", "It replaces the need for test data"], "a": 1, "e": "Inside a Pipeline, preprocessing is fit only on each training fold during cross-validation. This prevents information leaking from validation folds.", "l": 1, "t": "scikit-learn"}, {"q": "GridSearchCV performs:", "o": ["Random sampling of hyperparameters", "An exhaustive search over a specified hyperparameter grid using cross-validation", "Feature scaling", "Gradient descent"], "a": 1, "e": "GridSearchCV tries every combination in the grid. RandomizedSearchCV samples a fixed number of combinations instead.", "l": 1, "t": "scikit-learn"}, {"q": "For a classifier, which splitter does cross_val_score use by default when cv is an integer?", "o": ["Plain KFold without shuffling", "StratifiedKFold", "LeaveOneOut", "TimeSeriesSplit"], "a": 1, "e": "For classifiers with binary or multiclass targets, an integer cv uses StratifiedKFold, which preserves class proportions in each fold.", "l": 1, "t": "scikit-learn"}, {"q": "Why do we call fit_transform() on training data but only transform() on test data?", "o": ["transform() is faster", "To avoid data leakage: scaling statistics must come only from the training data", "Test data cannot be scaled", "It is required by NumPy"], "a": 1, "e": "Fitting the scaler on test data lets information about the test set into training, which inflates performance estimates.", "l": 1, "t": "scikit-learn"}, {"q": "The tf.data API is used to:", "o": ["Store models in a database", "Build efficient, scalable input pipelines (load, map, batch, shuffle, prefetch)", "Visualise data", "Encrypt data"], "a": 1, "e": "tf.data.Dataset chains transformations and can overlap data preparation with model execution.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What is the default execution mode in TensorFlow 2.x?", "o": ["Graph mode with sessions", "Eager execution", "Lazy execution", "Static compilation"], "a": 1, "e": "TF 2.x runs operations immediately (eagerly). TF 1.x required building a graph and running it in a Session.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What does the @tf.function decorator do?", "o": ["Logs function calls", "Traces a Python function into a TensorFlow graph for faster execution", "Makes a function asynchronous", "Converts code to PyTorch"], "a": 1, "e": "@tf.function uses AutoGraph to build a graph, which enables optimisations and export.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "The Keras EarlyStopping callback:", "o": ["Stops training when a monitored metric stops improving", "Stops training after exactly one epoch", "Reduces the learning rate", "Saves the model every batch"], "a": 0, "e": "EarlyStopping(monitor='val_loss', patience=n) halts training after n epochs without improvement, and can restore the best weights.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What does a Dropout layer do during training?", "o": ["Removes entire layers", "Randomly sets a fraction of activations to zero to reduce overfitting", "Drops the learning rate", "Deletes training samples"], "a": 1, "e": "Dropout randomly zeroes units with probability p during training and is a no-op at inference. It is a regularisation technique.", "l": 1, "t": "ML & DL concepts"}, {"q": "Batch Normalization primarily:", "o": ["Normalises layer activations using mini-batch statistics to stabilise and speed up training", "Normalises the dataset once before training", "Reduces the batch size", "Is used only in RNNs"], "a": 0, "e": "BatchNorm normalises activations per mini-batch, then applies a learnable scale and shift. At inference it uses running averages.", "l": 1, "t": "ML & DL concepts"}, {"q": "In Keras, which loss suits multi-class classification when labels are integers (0, 1, 2, ...)?", "o": ["categorical_crossentropy", "sparse_categorical_crossentropy", "binary_crossentropy", "mean_squared_error"], "a": 1, "e": "sparse_categorical_crossentropy takes integer labels. categorical_crossentropy expects one-hot encoded labels.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What input does PyTorch's nn.CrossEntropyLoss expect from the model?", "o": ["Probabilities after softmax", "Raw, unnormalised logits", "One-hot vectors", "Log-probabilities only"], "a": 1, "e": "CrossEntropyLoss applies log_softmax internally (it combines LogSoftmax and NLLLoss). Applying softmax first is a common bug.", "l": 1, "t": "PyTorch"}, {"q": "Transfer learning means:", "o": ["Moving a model between GPUs", "Reusing a model pretrained on one task as the starting point for another task", "Converting TensorFlow to PyTorch", "Copying data between servers"], "a": 1, "e": "Pretrained features from large datasets (e.g. ImageNet) speed up training and improve results on smaller datasets.", "l": 1, "t": "ML & DL concepts"}, {"q": "How do you freeze a layer in Keras so its weights are not updated?", "o": ["layer.freeze()", "layer.trainable = False", "layer.lock = True", "layer.stop_gradient()"], "a": 1, "e": "Setting trainable = False excludes the layer's weights from updates. Recompile the model after changing it.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "How do you freeze parameters in PyTorch?", "o": ["param.trainable = False", "param.requires_grad = False", "param.freeze()", "model.lock()"], "a": 1, "e": "Parameters with requires_grad=False get no gradients, so the optimizer does not change them.", "l": 1, "t": "PyTorch"}, {"q": "RandomForestClassifier is an ensemble of:", "o": ["Neural networks", "Decision trees trained on bootstrap samples with random feature subsets", "Linear models", "k-NN models"], "a": 1, "e": "Random forests use bagging plus random feature selection at each split. Averaging many trees reduces variance.", "l": 1, "t": "scikit-learn"}, {"q": "Which scikit-learn option helps with class imbalance in many classifiers?", "o": ["class_weight='balanced'", "normalize=True", "fit_intercept=False", "n_jobs=-1"], "a": 0, "e": "class_weight='balanced' weights classes inversely to their frequency, so the model pays more attention to the minority class.", "l": 1, "t": "scikit-learn"}, {"q": "For a highly imbalanced dataset (e.g. 1% fraud), which metric is more informative than accuracy?", "o": ["Accuracy", "F1-score / precision-recall", "Mean squared error", "R-squared"], "a": 1, "e": "A model that predicts 'no fraud' every time scores 99% accuracy. F1 and precision-recall focus on minority-class performance.", "l": 1, "t": "ML & DL concepts"}, {"q": "ROC-AUC measures:", "o": ["Training speed", "A classifier's ability to rank positives above negatives across all thresholds", "Regression error", "Number of clusters"], "a": 1, "e": "AUC = 1.0 means perfect ranking and 0.5 means random. It is threshold-independent.", "l": 1, "t": "ML & DL concepts"}, {"q": "PCA (Principal Component Analysis) is found in which scikit-learn module?", "o": ["sklearn.cluster", "sklearn.decomposition", "sklearn.ensemble", "sklearn.metrics"], "a": 1, "e": "sklearn.decomposition contains PCA, TruncatedSVD, NMF and related dimensionality-reduction methods.", "l": 1, "t": "scikit-learn"}, {"q": "OneHotEncoder is used to:", "o": ["Scale numeric features", "Convert categorical features into binary indicator columns", "Remove missing values", "Reduce dimensions"], "a": 1, "e": "Each category becomes its own 0/1 column. This avoids implying an order between categories.", "l": 1, "t": "scikit-learn"}, {"q": "What is ColumnTransformer used for?", "o": ["Transposing a DataFrame", "Applying different preprocessing to different columns (e.g. scale numerics, encode categoricals)", "Renaming columns", "Sorting columns"], "a": 1, "e": "ColumnTransformer lets one pipeline handle mixed data types, sending each column group to its own transformer.", "l": 1, "t": "scikit-learn"}, {"q": "What does Hugging Face's pipeline() function provide?", "o": ["A CI/CD tool", "A high-level API to run inference for tasks like sentiment analysis in a few lines", "A data-cleaning library", "A GPU scheduler"], "a": 1, "e": "pipeline('sentiment-analysis') loads a default model and tokenizer and handles pre- and post-processing.", "l": 1, "t": "Hugging Face & NLP"}, {"q": "What does AutoTokenizer.from_pretrained('bert-base-uncased') do?", "o": ["Trains a new tokenizer", "Loads the tokenizer that matches the specified model checkpoint", "Downloads a dataset", "Fine-tunes BERT"], "a": 1, "e": "Auto classes pick the correct tokenizer or model class from the checkpoint's configuration.", "l": 1, "t": "Hugging Face & NLP"}, {"q": "Learning-rate schedulers in PyTorch live in:", "o": ["torch.nn.scheduler", "torch.optim.lr_scheduler", "torch.utils.lr", "torch.train.scheduler"], "a": 1, "e": "Examples include StepLR, CosineAnnealingLR, OneCycleLR and ReduceLROnPlateau.", "l": 1, "t": "PyTorch"}, {"q": "What is the recommended way to save a PyTorch model's weights?", "o": ["pickle.dump(model)", "torch.save(model.state_dict(), 'model.pt')", "model.export()", "model.save_weights()"], "a": 1, "e": "Saving the state_dict (parameters only) is more portable than pickling the whole model object.", "l": 1, "t": "PyTorch"}, {"q": "How do you restore saved weights into a PyTorch model?", "o": ["model = torch.load('model.pt')", "model.load_state_dict(torch.load('model.pt'))", "model.restore('model.pt')", "torch.restore(model)"], "a": 1, "e": "Create the model architecture first, then load the state_dict into it.", "l": 1, "t": "PyTorch"}, {"q": "The Adam optimizer:", "o": ["Uses a fixed learning rate with no momentum", "Adapts per-parameter learning rates using estimates of the first and second moments of gradients", "Works only for CNNs", "Is a loss function"], "a": 1, "e": "Adam combines momentum (first moment) with RMSProp-style scaling (second moment) and adds bias correction.", "l": 1, "t": "ML & DL concepts"}, {"q": "LightGBM differs from classic level-wise boosting in that it grows trees:", "o": ["Level-wise (depth-wise)", "Leaf-wise (best-first)", "Randomly", "Only to depth 1"], "a": 1, "e": "Leaf-wise growth splits the leaf with the largest loss reduction. It is often faster and more accurate but can overfit without limits such as num_leaves.", "l": 1, "t": "Boosting"}, {"q": "In PyTorch mixed-precision training, what is the role of torch.cuda.amp.GradScaler (torch.amp.GradScaler)?", "o": ["Increases the batch size", "Scales the loss to prevent float16 gradient underflow, then unscales before the optimizer step", "Converts the model to int8", "Clips gradients automatically"], "a": 1, "e": "Small fp16 gradients can underflow to zero. GradScaler multiplies the loss by a scale factor and adjusts it dynamically. It is usually unnecessary with bfloat16.", "l": 2, "t": "Scaling & JAX"}, {"q": "Why is DistributedDataParallel (DDP) preferred over nn.DataParallel?", "o": ["DDP works only on CPU", "DDP uses one process per GPU, avoids the Python GIL bottleneck and scales across machines", "DataParallel supports more GPUs", "DDP needs no code changes at all"], "a": 1, "e": "DataParallel is single-process and multi-threaded with a master GPU bottleneck. DDP is faster and is the officially recommended approach.", "l": 2, "t": "Scaling & JAX"}, {"q": "What does torch.compile() (PyTorch 2.x) do?", "o": ["Converts PyTorch code to TensorFlow", "Captures the model with TorchDynamo and generates optimised kernels (e.g. via TorchInductor)", "Compiles Python into a standalone .exe", "Quantises the model"], "a": 1, "e": "torch.compile JIT-compiles the model graph, fusing operations to cut overhead, usually with minimal code changes.", "l": 2, "t": "PyTorch"}, {"q": "What is ONNX primarily used for?", "o": ["Data labelling", "An open model format for exchanging models between frameworks and runtimes", "Hyperparameter tuning", "Distributed training"], "a": 1, "e": "Models exported to ONNX can run in ONNX Runtime, TensorRT and other runtimes, independent of the training framework.", "l": 2, "t": "MLOps & deployment"}, {"q": "TensorFlow Lite (now LiteRT) is designed for:", "o": ["Large-scale distributed training", "Running models on mobile, embedded and edge devices", "Data warehousing", "Web scraping"], "a": 1, "e": "It converts models into a compact format optimised for low latency and small binary size on-device.", "l": 2, "t": "MLOps & deployment"}, {"q": "TensorFlow Serving is used to:", "o": ["Visualise training", "Serve trained models in production through REST/gRPC endpoints with versioning", "Label data", "Compress datasets"], "a": 1, "e": "TF Serving loads SavedModels and supports model versioning, batching and hot-swapping.", "l": 2, "t": "MLOps & deployment"}, {"q": "tf.distribute.MirroredStrategy implements:", "o": ["Asynchronous parameter-server training", "Synchronous data-parallel training across multiple GPUs on one machine", "Model parallelism across TPUs only", "CPU-only training"], "a": 1, "e": "Each GPU holds a model replica. Gradients are aggregated with all-reduce and every replica stays in sync.", "l": 2, "t": "Scaling & JAX"}, {"q": "What is gradient accumulation used for?", "o": ["Preventing overfitting", "Simulating a larger effective batch size when GPU memory is limited", "Increasing the learning rate", "Speeding up inference"], "a": 1, "e": "Gradients from several small batches are summed before one optimizer.step(). The loss is usually divided by the number of accumulation steps.", "l": 2, "t": "ML & DL concepts"}, {"q": "What does torch.nn.utils.clip_grad_norm_() help prevent?", "o": ["Vanishing data", "Exploding gradients, by rescaling gradients whose total norm exceeds a threshold", "Overfitting directly", "Memory leaks"], "a": 1, "e": "Gradient clipping is common when training RNNs and transformers. It keeps updates stable.", "l": 2, "t": "PyTorch"}, {"q": "In JAX, what does vmap do?", "o": ["Visualises the model", "Automatically vectorises a function over a batch dimension", "Moves arrays to the GPU", "Computes gradients"], "a": 1, "e": "jax.vmap maps a per-example function over batches without manual loops. grad computes derivatives and jit compiles.", "l": 2, "t": "Scaling & JAX"}, {"q": "Post-training INT8 quantisation mainly:", "o": ["Increases model accuracy", "Reduces model size and speeds up inference by using lower-precision weights and activations", "Increases training time", "Adds more layers"], "a": 1, "e": "INT8 cuts memory roughly 4x compared with FP32 and speeds up inference on supporting hardware, usually with a small accuracy trade-off.", "l": 2, "t": "MLOps & deployment"}, {"q": "LoRA (Low-Rank Adaptation), available through Hugging Face PEFT, works by:", "o": ["Retraining all model weights", "Freezing base weights and training small low-rank update matrices injected into selected layers", "Deleting attention heads", "Quantising the tokenizer"], "a": 1, "e": "LoRA cuts trainable parameters drastically, making fine-tuning of large models feasible on modest hardware.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "The Hugging Face Trainer class:", "o": ["Is a dataset", "Provides a feature-complete training loop (evaluation, logging, checkpointing, mixed precision, distributed training)", "Only performs inference", "Is a tokenizer"], "a": 1, "e": "Trainer is configured through TrainingArguments and removes most training-loop boilerplate.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "Which of the following causes data leakage?", "o": ["Splitting the data before fitting a scaler on the training set", "Fitting a StandardScaler on the full dataset before splitting into train and test", "Using cross-validation inside a Pipeline", "Using a held-out test set"], "a": 1, "e": "Scaling before splitting puts test-set statistics into training, which makes evaluation over-optimistic.", "l": 2, "t": "scikit-learn"}, {"q": "What is the purpose of nested cross-validation?", "o": ["To speed up training", "To get an unbiased estimate of generalisation performance when hyperparameter tuning is also done with CV", "To increase the dataset size", "To visualise folds"], "a": 1, "e": "The inner loop tunes hyperparameters and the outer loop evaluates. This avoids the optimistic bias of reporting the tuning score.", "l": 2, "t": "scikit-learn"}, {"q": "To write a custom scikit-learn transformer that works in a Pipeline, you typically:", "o": ["Subclass nn.Module", "Inherit from BaseEstimator and TransformerMixin and implement fit() and transform()", "Use @tf.function", "Implement __call__ only"], "a": 1, "e": "TransformerMixin supplies fit_transform(). BaseEstimator supplies get_params()/set_params(), which grid search needs.", "l": 2, "t": "scikit-learn"}, {"q": "In PyTorch, why might you pass retain_graph=True to backward()?", "o": ["To save memory", "To keep the computation graph so backward() can be called again on it", "To freeze weights", "To enable mixed precision"], "a": 1, "e": "By default the graph is freed after backward(). retain_graph=True keeps it, for example for multiple losses sharing a graph. It uses more memory.", "l": 2, "t": "PyTorch"}, {"q": "What does tensor.detach() return?", "o": ["A copy on the CPU", "A tensor that shares the same data but is excluded from the autograd graph", "A tensor with gradients zeroed", "A NumPy array"], "a": 1, "e": "detach() stops gradients flowing through that tensor. It is used for logging, target networks and converting to NumPy.", "l": 2, "t": "PyTorch"}, {"q": "What is the default image tensor layout in TensorFlow/Keras (channels_last)?", "o": ["NCHW", "NHWC", "CHWN", "HWNC"], "a": 1, "e": "Keras defaults to NHWC (batch, height, width, channels). PyTorch convolution layers expect NCHW by default.", "l": 2, "t": "TensorFlow & Keras"}, {"q": "Which backends does Keras 3 support?", "o": ["TensorFlow only", "TensorFlow, JAX and PyTorch", "Theano and CNTK", "scikit-learn and XGBoost"], "a": 1, "e": "Keras 3 is multi-backend. The same model code can run on TensorFlow, JAX or PyTorch by setting KERAS_BACKEND.", "l": 2, "t": "TensorFlow & Keras"}, {"q": "MLflow is mainly used for:", "o": ["Image augmentation", "Experiment tracking, model packaging and a model registry (MLOps)", "Writing CUDA kernels", "Tokenisation"], "a": 1, "e": "MLflow logs parameters, metrics and artifacts, and manages model versions and their deployment stages.", "l": 2, "t": "MLOps & deployment"}, {"q": "CalibratedClassifierCV in scikit-learn is used to:", "o": ["Tune hyperparameters", "Calibrate predicted probabilities (e.g. Platt/sigmoid or isotonic) so they reflect true likelihoods", "Balance classes", "Select features"], "a": 1, "e": "Some models (SVMs, boosted trees) give poorly calibrated scores. Calibration matters when probabilities drive decisions.", "l": 2, "t": "scikit-learn"}, {"q": "Residual (skip) connections in ResNet primarily address:", "o": ["Overfitting on small datasets", "Vanishing gradients and degradation in very deep networks", "Class imbalance", "Slow data loading"], "a": 1, "e": "Skip connections let gradients flow directly through identity paths, which makes networks with 100+ layers trainable.", "l": 2, "t": "ML & DL concepts"}, {"q": "In scaled dot-product attention, why are scores divided by sqrt(d_k)?", "o": ["To reduce memory", "To keep dot products from growing large and pushing softmax into regions with tiny gradients", "To normalise the input embeddings", "To make attention sparse"], "a": 1, "e": "Large d_k inflates dot-product variance. Scaling keeps softmax well-conditioned. PyTorch implements it efficiently in F.scaled_dot_product_attention.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "Knowledge distillation refers to:", "o": ["Removing noisy data", "Training a smaller 'student' model to mimic a larger 'teacher' model's outputs", "Merging two datasets", "Compressing images"], "a": 1, "e": "The student learns from the teacher's soft probabilities (often with temperature scaling) and reaches similar accuracy at a fraction of the size.", "l": 2, "t": "MLOps & deployment"}, {"q": "What does model pruning do?", "o": ["Adds new neurons", "Removes less important weights or structures to make the model smaller and faster", "Splits the dataset", "Increases precision to FP64"], "a": 1, "e": "Unstructured pruning zeroes individual weights. Structured pruning removes channels or heads. Pruning is usually followed by fine-tuning.", "l": 2, "t": "MLOps & deployment"}, {"q": "What trade-off does activation (gradient) checkpointing, torch.utils.checkpoint, make?", "o": ["Less accuracy for speed", "Extra computation (recomputing activations in the backward pass) for lower memory use", "More memory for faster training", "Smaller batches for larger models"], "a": 1, "e": "Intermediate activations are not stored. They are recomputed during backward, which allows bigger models or batches in limited GPU memory.", "l": 2, "t": "PyTorch"}, {"q": "In a PyTorch DataLoader, what does pin_memory=True do?", "o": ["Locks the dataset against changes", "Allocates batches in page-locked host memory to speed up CPU-to-GPU transfers", "Keeps the model on the CPU", "Disables shuffling"], "a": 1, "e": "Pinned memory enables faster, asynchronous host-to-device copies (used with .to('cuda', non_blocking=True)).", "l": 2, "t": "PyTorch"}, {"q": "SHAP is used for:", "o": ["Data augmentation", "Explaining individual model predictions using Shapley values from game theory", "Distributed training", "Hyperparameter search"], "a": 1, "e": "SHAP attributes each prediction to feature contributions and supports both global and local interpretability.", "l": 2, "t": "MLOps & deployment"}, {"q": "In a tf.data pipeline, what does dataset.prefetch(tf.data.AUTOTUNE) achieve?", "o": ["Shuffles the data", "Overlaps data preprocessing for the next step with model execution on the current step", "Caches the data to disk", "Repeats the dataset"], "a": 1, "e": "Prefetching keeps the accelerator busy by preparing the next batch while the current one trains. AUTOTUNE picks the buffer size dynamically.", "l": 2, "t": "TensorFlow & Keras"}, {"q": "Which library provides the DataFrame.groupby() method?", "o": ["Pandas", "NumPy", "Matplotlib", "PyTorch"], "a": 0, "e": "groupby() is a Pandas DataFrame method that splits rows into groups so you can aggregate each one, e.g. totals per department.", "l": 0, "t": "Data stack & tools"}, {"q": "What is the shape of np.zeros((2, 3))?", "o": ["(2, 3)", "(3, 2)", "(6,)", "(2,)"], "a": 0, "e": "The tuple passed to np.zeros is the shape: 2 rows and 3 columns, all filled with 0.0.", "l": 0, "t": "Data stack & tools"}, {"q": "Seaborn is a statistical plotting library built on top of:", "o": ["Matplotlib", "Plotly", "TensorBoard", "OpenCV"], "a": 0, "e": "Seaborn adds higher-level statistical charts and nicer defaults on top of Matplotlib, and works directly with Pandas DataFrames.", "l": 0, "t": "Data stack & tools"}, {"q": "Which scikit-learn module contains the SVC (support vector classifier) class?", "o": ["sklearn.svm", "sklearn.tree", "sklearn.cluster", "sklearn.neighbors"], "a": 0, "e": "Support vector machines live in sklearn.svm: SVC for classification, SVR for regression, and LinearSVC.", "l": 0, "t": "scikit-learn"}, {"q": "Which scikit-learn metric is used for regression problems?", "o": ["mean_squared_error", "accuracy_score", "f1_score", "roc_auc_score"], "a": 0, "e": "MSE averages the squared differences between predictions and true values. The other three are classification metrics.", "l": 0, "t": "scikit-learn"}, {"q": "CatBoost is especially known for native handling of:", "o": ["Categorical features", "Image data", "Audio signals", "Graph data"], "a": 0, "e": "CatBoost encodes categorical columns internally with ordered target statistics, so you don't have to one-hot encode them first.", "l": 0, "t": "Boosting"}, {"q": "In Keras, which layer is a fully connected (dense) layer?", "o": ["Dense", "Conv2D", "Flatten", "Dropout"], "a": 0, "e": "Dense connects every input unit to every output unit and computes activation(xW + b).", "l": 0, "t": "TensorFlow & Keras"}, {"q": "A Conv2D layer is mainly used for:", "o": ["Extracting spatial features from images", "Joining two DataFrames", "Tokenising text", "Scaling numeric columns"], "a": 0, "e": "2-D convolutions slide small learnable filters across an image to detect edges, textures and shapes.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "Layers such as nn.Linear and nn.Conv2d belong to which PyTorch module?", "o": ["torch.nn", "torch.optim", "torch.utils.data", "torch.cuda"], "a": 0, "e": "torch.nn holds layers, loss functions and the nn.Module base class. torch.optim holds the optimizers.", "l": 0, "t": "PyTorch"}, {"q": "What does torch.optim provide?", "o": ["Optimizers such as SGD and Adam", "Pretrained image models", "Data loaders", "Plotting functions"], "a": 0, "e": "torch.optim contains optimizers that update model parameters from their gradients, e.g. torch.optim.Adam(model.parameters(), lr=1e-3).", "l": 0, "t": "PyTorch"}, {"q": "The softmax function turns a vector of scores into:", "o": ["Probabilities that sum to 1", "Values between -1 and 1", "Binary 0/1 labels", "Integers"], "a": 0, "e": "Softmax exponentiates each score and divides by the total, giving a probability distribution over classes.", "l": 0, "t": "ML & DL concepts"}, {"q": "What is the output range of the sigmoid function?", "o": ["Between 0 and 1", "Between -1 and 1", "0 to infinity", "Any real number"], "a": 0, "e": "sigmoid(x) = 1 / (1 + e^-x) squashes any input into (0, 1), which is why it is used for binary probabilities.", "l": 0, "t": "ML & DL concepts"}, {"q": "Which loss function is standard for binary (yes/no) classification?", "o": ["Binary cross-entropy", "Mean squared error", "Categorical hinge", "Huber loss"], "a": 0, "e": "Binary cross-entropy compares a predicted probability with a 0/1 label. In Keras it is binary_crossentropy; in PyTorch, BCEWithLogitsLoss.", "l": 0, "t": "ML & DL concepts"}, {"q": "Supervised learning requires:", "o": ["Labelled training data", "No data at all", "Only unlabelled data", "A GPU"], "a": 0, "e": "In supervised learning each training example has a known target (label) that the model learns to predict.", "l": 0, "t": "ML & DL concepts"}, {"q": "Clustering customers into groups without labels is an example of:", "o": ["Unsupervised learning", "Supervised learning", "Reinforcement learning", "Transfer learning"], "a": 0, "e": "Clustering finds structure in unlabelled data, so it is unsupervised.", "l": 0, "t": "ML & DL concepts"}, {"q": "What is the main purpose of a validation set?", "o": ["Tuning hyperparameters and choosing between models", "Training the model weights", "Replacing the test set", "Storing raw data"], "a": 0, "e": "The validation set guides choices during development. The test set is kept untouched for the final unbiased estimate.", "l": 0, "t": "ML & DL concepts"}, {"q": "Why are GPUs preferred for training deep learning models?", "o": ["They run thousands of matrix operations in parallel", "They have more disk space", "They make Python code compile faster", "They need less electricity than any CPU"], "a": 0, "e": "Neural networks are dominated by matrix multiplications, which GPUs perform massively in parallel.", "l": 0, "t": "ML & DL concepts"}, {"q": "What is CUDA?", "o": ["NVIDIA's parallel computing platform for programming GPUs", "A Python plotting library", "A database for ML features", "A type of neural network layer"], "a": 0, "e": "CUDA lets frameworks like PyTorch and TensorFlow run computations on NVIDIA GPUs.", "l": 0, "t": "Scaling & JAX"}, {"q": "Which tool creates isolated environments and can also install non-Python dependencies such as CUDA libraries?", "o": ["conda", "git", "pytest", "black"], "a": 0, "e": "conda manages environments and binary packages beyond Python. pip installs Python packages, usually inside a venv.", "l": 0, "t": "Data stack & tools"}, {"q": "What does ONNX stand for?", "o": ["Open Neural Network Exchange", "Optimised Neural Node Executor", "Online Neural Network eXpress", "Open Numerical Notation eXtension"], "a": 0, "e": "ONNX is an open format for representing models so they can move between frameworks and runtimes.", "l": 0, "t": "MLOps & deployment"}, {"q": "In Keras, which method trains a compiled model on data?", "o": ["fit()", "train()", "run()", "learn()"], "a": 0, "e": "model.fit(x, y, epochs=..., batch_size=...) runs the training loop and returns a History object.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "What does model.summary() print in Keras?", "o": ["Each layer's output shape and parameter count", "The training accuracy per epoch", "The dataset statistics", "The GPU temperature"], "a": 0, "e": "summary() lists layers, output shapes, and trainable vs non-trainable parameter counts.", "l": 0, "t": "TensorFlow & Keras"}, {"q": "How does KNeighborsClassifier predict the class of a new point?", "o": ["By majority vote of its k nearest training points", "By fitting a straight line", "By building many decision trees", "By random guessing"], "a": 0, "e": "k-NN stores the training data and, at prediction time, looks at the k closest points (e.g. by Euclidean distance).", "l": 0, "t": "scikit-learn"}, {"q": "A confusion matrix shows:", "o": ["Counts of true/false positives and negatives", "The learning-rate schedule", "Feature correlations", "The model's architecture"], "a": 0, "e": "Rows are actual classes and columns are predicted classes, so you can see exactly which classes get confused.", "l": 0, "t": "ML & DL concepts"}, {"q": "Which of these is a hyperparameter rather than a learned parameter?", "o": ["Learning rate", "A neuron's weight", "A layer's bias", "A learned embedding vector"], "a": 0, "e": "Hyperparameters are set before training (learning rate, batch size, depth). Weights and biases are learned.", "l": 0, "t": "ML & DL concepts"}, {"q": "What does gradient descent do?", "o": ["Updates parameters in the direction that reduces the loss", "Increases the loss to explore", "Removes features", "Splits the dataset"], "a": 0, "e": "Each step moves parameters by -learning_rate x gradient, walking downhill on the loss surface.", "l": 0, "t": "ML & DL concepts"}, {"q": "Which function reads a CSV file into a table in Python?", "o": ["pandas.read_csv()", "numpy.load_table()", "open_csv()", "torch.read_csv()"], "a": 0, "e": "pd.read_csv('file.csv') returns a DataFrame with headers, inferred types and missing-value handling.", "l": 0, "t": "Data stack & tools"}, {"q": "What is torch.manual_seed(42) used for?", "o": ["Making random operations reproducible", "Speeding up training", "Initialising the GPU", "Setting the learning rate"], "a": 0, "e": "Fixing the seed makes weight initialisation, shuffling and dropout repeat the same way across runs.", "l": 0, "t": "PyTorch"}, {"q": "Which Google framework combines NumPy-like APIs with automatic differentiation and XLA compilation?", "o": ["JAX", "Theano", "Caffe", "MXNet"], "a": 0, "e": "JAX offers grad, jit, vmap and pmap on top of a NumPy-style API (jax.numpy).", "l": 0, "t": "Scaling & JAX"}, {"q": "LogisticRegression in scikit-learn is used for:", "o": ["Classification", "Regression of continuous values", "Clustering", "Dimensionality reduction"], "a": 0, "e": "Despite its name, logistic regression predicts class probabilities, so it is a classifier.", "l": 0, "t": "scikit-learn"}, {"q": "Precision is calculated as:", "o": ["TP / (TP + FP)", "TP / (TP + FN)", "(TP + TN) / total", "FP / (FP + TN)"], "a": 0, "e": "Precision answers: of everything predicted positive, how much was actually positive?", "l": 0, "t": "ML & DL concepts"}, {"q": "Recall (sensitivity) is calculated as:", "o": ["TP / (TP + FN)", "TP / (TP + FP)", "TN / (TN + FP)", "(TP + TN) / total"], "a": 0, "e": "Recall answers: of all actual positives, how many did the model find?", "l": 0, "t": "ML & DL concepts"}, {"q": "In NLP, tokenisation means:", "o": ["Splitting text into units such as words or subwords", "Encrypting the text", "Translating text", "Counting the number of documents"], "a": 0, "e": "Tokenisers turn raw text into tokens and then into integer IDs a model can process.", "l": 0, "t": "Hugging Face & NLP"}, {"q": "Which Hugging Face library is used to load and process datasets?", "o": ["datasets", "accelerate", "tokenizers", "evaluate"], "a": 0, "e": "from datasets import load_dataset gives fast, memory-mapped access to thousands of public datasets.", "l": 0, "t": "Hugging Face & NLP"}, {"q": "Underfitting means the model:", "o": ["Is too simple and performs poorly even on training data", "Memorises the training data", "Has perfect test accuracy", "Trains too long"], "a": 0, "e": "An underfit model has high bias. A more complex model, better features or longer training usually helps.", "l": 0, "t": "ML & DL concepts"}, {"q": "What does StratifiedKFold guarantee?", "o": ["Each fold keeps roughly the same class proportions as the full dataset", "Folds are ordered by time", "Each fold has one sample", "Folds never overlap with the test set"], "a": 0, "e": "Stratification matters most for imbalanced classes. Otherwise a fold could end up with almost no minority examples.", "l": 1, "t": "scikit-learn"}, {"q": "Why use TimeSeriesSplit instead of shuffled K-fold for time-series data?", "o": ["Training folds always come before the test fold, which prevents look-ahead leakage", "It is faster", "It creates more folds", "It balances classes"], "a": 0, "e": "With time-ordered data the model must never train on the future and test on the past.", "l": 1, "t": "scikit-learn"}, {"q": "What does scikit-learn's SimpleImputer do?", "o": ["Fills missing values using a strategy such as mean, median or most frequent", "Removes outliers", "Encodes categories", "Selects features"], "a": 0, "e": "Put SimpleImputer inside a Pipeline so the fill values are learned only from training data.", "l": 1, "t": "scikit-learn"}, {"q": "L1 regularisation (Lasso) tends to:", "o": ["Push some coefficients exactly to zero, giving sparse models", "Increase all coefficients", "Have no effect on coefficients", "Only work with neural networks"], "a": 0, "e": "Because the L1 penalty has a corner at zero, Lasso doubles as automatic feature selection.", "l": 1, "t": "ML & DL concepts"}, {"q": "L2 regularisation (Ridge) mainly:", "o": ["Shrinks coefficients towards zero without making them exactly zero", "Deletes features", "Adds new features", "Increases variance"], "a": 0, "e": "Ridge penalises squared weights, which reduces variance and helps with correlated features.", "l": 1, "t": "ML & DL concepts"}, {"q": "What usually happens if the learning rate is set far too high?", "o": ["The loss oscillates or diverges instead of decreasing", "Training becomes extremely stable", "The model underfits slowly", "Nothing changes"], "a": 0, "e": "Steps that are too large overshoot the minimum. Lower the learning rate or use a warm-up schedule.", "l": 1, "t": "ML & DL concepts"}, {"q": "The Keras ModelCheckpoint callback is used to:", "o": ["Save the model or weights during training, e.g. only the best on validation", "Stop training early", "Plot accuracy", "Change the batch size"], "a": 0, "e": "ModelCheckpoint(filepath, monitor='val_loss', save_best_only=True) keeps the best version of the model.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What does the ReduceLROnPlateau callback do?", "o": ["Lowers the learning rate when a monitored metric stops improving", "Raises the learning rate every epoch", "Stops training immediately", "Freezes all layers"], "a": 0, "e": "When progress stalls, a smaller learning rate often lets the model settle into a better minimum.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What is a key advantage of the Keras Functional API over Sequential?", "o": ["It supports multiple inputs/outputs, shared layers and branching graphs", "It trains faster on CPUs", "It needs no compile step", "It only works with images"], "a": 0, "e": "The Functional API treats layers as functions on tensors, so non-linear topologies such as ResNet skips are easy.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "tf.GradientTape is used to:", "o": ["Record operations so gradients can be computed in custom training loops", "Save models to disk", "Load images", "Visualise training"], "a": 0, "e": "Inside a with tf.GradientTape() block, TensorFlow tracks operations. tape.gradient(loss, vars) then returns gradients.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What is nn.Sequential in PyTorch?", "o": ["A container that runs modules one after another in order", "A recurrent layer", "A data loader", "An optimizer"], "a": 0, "e": "nn.Sequential(nn.Linear(10, 32), nn.ReLU(), nn.Linear(32, 1)) builds a simple feed-forward stack.", "l": 1, "t": "PyTorch"}, {"q": "Which statement about tensor.view() and tensor.reshape() in PyTorch is true?", "o": ["view() needs contiguous memory; reshape() copies data if it has to", "They are completely different operations", "reshape() only works on GPUs", "view() changes the number of elements"], "a": 0, "e": "view() always shares storage and fails on non-contiguous tensors. reshape() returns a view when possible, otherwise a copy.", "l": 1, "t": "PyTorch"}, {"q": "What is data augmentation?", "o": ["Creating modified copies of training samples (flips, crops, noise) to improve generalisation", "Collecting more labels manually", "Removing duplicate rows", "Increasing the learning rate"], "a": 0, "e": "Augmentation teaches the model invariances and reduces overfitting, especially in vision and audio.", "l": 1, "t": "ML & DL concepts"}, {"q": "torchvision.transforms is mainly used for:", "o": ["Image preprocessing and augmentation", "Text tokenisation", "Model deployment", "Hyperparameter tuning"], "a": 0, "e": "Examples are Resize, RandomCrop, RandomHorizontalFlip, ToTensor and Normalize, usually chained with Compose.", "l": 1, "t": "PyTorch"}, {"q": "What does an Embedding layer do?", "o": ["Maps integer IDs (e.g. word indices) to dense learnable vectors", "Converts images to text", "Normalises activations", "Removes stop words"], "a": 0, "e": "Embeddings are lookup tables learned during training, so similar tokens end up with similar vectors.", "l": 1, "t": "ML & DL concepts"}, {"q": "LSTMs were designed mainly to address:", "o": ["Learning long-range dependencies despite vanishing gradients in RNNs", "Image classification", "Clustering", "Overfitting in decision trees"], "a": 0, "e": "Gates (input, forget, output) and a cell state let LSTMs carry information across many time steps.", "l": 1, "t": "ML & DL concepts"}, {"q": "In Hugging Face, AutoModelForSequenceClassification loads:", "o": ["A pretrained transformer with a classification head on top", "Only a tokenizer", "A dataset", "A training script"], "a": 0, "e": "Pass num_labels to size the head, then fine-tune it for tasks like sentiment or intent classification.", "l": 1, "t": "Hugging Face & NLP"}, {"q": "What do padding=True and truncation=True do when calling a Hugging Face tokenizer?", "o": ["Make sequences in a batch equal length and cut ones that exceed the max length", "Remove punctuation", "Translate the text", "Lowercase the text"], "a": 0, "e": "Batches need uniform tensor shapes, and models have a maximum context length.", "l": 1, "t": "Hugging Face & NLP"}, {"q": "In transformer models, what is the attention_mask for?", "o": ["It tells the model which tokens are real and which are padding", "It hides the labels", "It masks the loss", "It removes stop words"], "a": 0, "e": "Padding tokens get a 0 in the mask so attention ignores them.", "l": 1, "t": "Hugging Face & NLP"}, {"q": "Which scikit-learn models expose a feature_importances_ attribute?", "o": ["Tree-based models such as RandomForest and GradientBoosting", "KMeans", "StandardScaler", "PCA"], "a": 0, "e": "These impurity-based importances are quick to get but can favour high-cardinality features. Permutation importance is a more robust check.", "l": 1, "t": "scikit-learn"}, {"q": "What does predict_proba() return for a classifier?", "o": ["The predicted probability for each class", "Only the predicted labels", "The loss value", "Feature importances"], "a": 0, "e": "Probabilities let you choose your own decision threshold, which matters for imbalanced problems.", "l": 1, "t": "scikit-learn"}, {"q": "Lowering a binary classifier's decision threshold from 0.5 to 0.3 usually:", "o": ["Increases recall and lowers precision", "Increases precision and lowers recall", "Has no effect", "Improves both precision and recall"], "a": 0, "e": "More cases are flagged positive, so fewer positives are missed, but more false alarms appear.", "l": 1, "t": "ML & DL concepts"}, {"q": "Why might you choose RandomizedSearchCV over GridSearchCV?", "o": ["It samples a fixed number of combinations, which is efficient for large search spaces", "It always finds the global best", "It needs no cross-validation", "It only works for neural networks"], "a": 0, "e": "Random search often finds good settings much faster when only a few hyperparameters really matter.", "l": 1, "t": "scikit-learn"}, {"q": "In XGBoost, what does early stopping with a validation set do?", "o": ["Stops adding trees when the validation metric hasn't improved for N rounds", "Stops data loading", "Removes features", "Lowers tree depth automatically"], "a": 0, "e": "This picks the number of boosting rounds automatically and prevents overfitting.", "l": 1, "t": "Boosting"}, {"q": "In gradient boosting, the learning_rate (eta) controls:", "o": ["How much each new tree contributes to the ensemble", "The number of features", "The train/test split", "The tree depth"], "a": 0, "e": "A smaller eta needs more trees but usually generalises better.", "l": 1, "t": "Boosting"}, {"q": "Which Pandas function performs SQL-style joins between DataFrames?", "o": ["merge()", "concat_rows()", "pivot()", "melt()"], "a": 0, "e": "pd.merge(left, right, on='key', how='left') supports inner, left, right and outer joins.", "l": 1, "t": "Data stack & tools"}, {"q": "What is broadcasting in NumPy?", "o": ["Applying arithmetic to arrays of different but compatible shapes by stretching dimensions", "Sending arrays over a network", "Saving arrays to disk", "Sorting arrays"], "a": 0, "e": "For example, adding a (3,) vector to a (4, 3) matrix adds the vector to every row without copying data.", "l": 1, "t": "Data stack & tools"}, {"q": "What does df.isna().sum() return in Pandas?", "o": ["The number of missing values in each column", "The total of each column", "The number of rows", "The duplicate count"], "a": 0, "e": "isna() marks missing cells as True, and sum() counts the Trues per column.", "l": 1, "t": "Data stack & tools"}, {"q": "Why is one-hot encoding preferred over integer label encoding for nominal features in linear models?", "o": ["Integer codes imply a false order and distance between categories", "One-hot uses less memory", "Linear models cannot read integers", "Label encoding is deprecated"], "a": 0, "e": "Encoding 'Delhi'=1, 'Mumbai'=2, 'Kochi'=3 would wrongly suggest Kochi is 'more' than Delhi.", "l": 1, "t": "ML & DL concepts"}, {"q": "A cosine-annealing learning-rate schedule:", "o": ["Decreases the learning rate along a cosine curve over training", "Keeps the learning rate constant", "Increases the learning rate linearly forever", "Randomises the learning rate"], "a": 0, "e": "Cosine schedules, often with warm-up, are standard for training transformers and CNNs.", "l": 1, "t": "ML & DL concepts"}, {"q": "How does AdamW differ from Adam with L2 regularisation?", "o": ["Weight decay is decoupled from the adaptive gradient update", "It uses no momentum", "It works only on CPUs", "It has no learning rate"], "a": 0, "e": "Decoupled weight decay regularises more reliably and is the default optimizer for most transformer training.", "l": 1, "t": "ML & DL concepts"}, {"q": "The silhouette score is used to evaluate:", "o": ["How well-separated clusters are", "Regression error", "Classification accuracy", "Learning-rate schedules"], "a": 0, "e": "It ranges from -1 to 1, and higher means points sit closer to their own cluster than to others.", "l": 1, "t": "scikit-learn"}, {"q": "What distinguishes DBSCAN from KMeans?", "o": ["It finds density-based clusters of any shape and marks outliers, without needing k", "It always needs k clusters", "It only works in 2D", "It is a classification algorithm"], "a": 0, "e": "DBSCAN uses eps (neighbourhood radius) and min_samples. Points in sparse regions are labelled as noise (-1).", "l": 1, "t": "scikit-learn"}, {"q": "In Keras, what does model.fit(..., validation_split=0.2) do?", "o": ["Holds out the last 20% of the training data for validation", "Uses 20% of the data for training", "Randomly drops 20% of the features", "Splits the model into two parts"], "a": 0, "e": "The split is taken from the end of the arrays before any shuffling, so shuffle the data first if it is ordered.", "l": 1, "t": "TensorFlow & Keras"}, {"q": "What is the difference between torch.nn.functional (F) and torch.nn modules?", "o": ["F provides stateless functions; nn modules are objects that can hold parameters", "They are identical", "F works only on GPUs", "nn modules cannot be trained"], "a": 0, "e": "For example, nn.Conv2d stores its weights, while F.conv2d needs the weights passed in. F.relu and nn.ReLU are equivalent.", "l": 1, "t": "PyTorch"}, {"q": "What does PyTorch FSDP (Fully Sharded Data Parallel) shard across GPUs?", "o": ["Model parameters, gradients and optimizer states", "Only the dataset", "Only the loss values", "Only the learning rate"], "a": 0, "e": "Sharding everything lets models far larger than one GPU's memory train with data parallelism.", "l": 2, "t": "Scaling & JAX"}, {"q": "What is the main idea behind DeepSpeed ZeRO?", "o": ["Partition optimizer states, gradients and parameters across devices to remove memory redundancy", "Use zero learning rate during warm-up", "Initialise all weights to zero", "Zero-shot inference"], "a": 0, "e": "ZeRO stages 1, 2 and 3 progressively partition more state, cutting per-GPU memory roughly in proportion to the number of GPUs.", "l": 2, "t": "Scaling & JAX"}, {"q": "What is the advantage of bfloat16 over float16 for training?", "o": ["It has the same exponent range as float32, so overflow and underflow are rare", "It has more mantissa precision than float32", "It uses less memory than int8", "It works only on CPUs"], "a": 0, "e": "bfloat16 keeps fp32's 8 exponent bits with fewer mantissa bits, so loss scaling is usually unnecessary.", "l": 2, "t": "Scaling & JAX"}, {"q": "What is XLA?", "o": ["A compiler for linear algebra that fuses operations, used by TensorFlow and JAX", "A data-labelling tool", "A plotting library", "A file format"], "a": 0, "e": "Accelerated Linear Algebra compiles computation graphs into optimised kernels for CPU, GPU and TPU.", "l": 2, "t": "Scaling & JAX"}, {"q": "For jax.jit to work correctly, functions should be:", "o": ["Pure: no side effects, and outputs depend only on inputs", "Written with Python loops only", "Stateful with global variables", "Decorated with @tf.function"], "a": 0, "e": "JIT traces the function once. Side effects such as print or mutating globals won't behave as expected on later calls.", "l": 2, "t": "Scaling & JAX"}, {"q": "How does JAX handle random numbers?", "o": ["With explicit PRNG keys that you split, e.g. jax.random.split(key)", "With a hidden global seed like NumPy", "It cannot generate random numbers", "Through torch.manual_seed"], "a": 0, "e": "Explicit keys make randomness reproducible and safe under jit and vmap.", "l": 2, "t": "Scaling & JAX"}, {"q": "What is NVIDIA TensorRT used for?", "o": ["Optimising and accelerating inference on NVIDIA GPUs", "Labelling datasets", "Training models on TPUs", "Version-controlling data"], "a": 0, "e": "TensorRT fuses layers, picks fast kernels and supports FP16/INT8 to cut latency.", "l": 2, "t": "MLOps & deployment"}, {"q": "What is NVIDIA Triton Inference Server?", "o": ["A server that hosts models from many frameworks with features like dynamic batching", "A JavaScript framework", "A hyperparameter tuner", "A feature store"], "a": 0, "e": "Triton serves TensorRT, ONNX, PyTorch, TensorFlow and Python backends behind HTTP/gRPC.", "l": 2, "t": "MLOps & deployment"}, {"q": "What does dynamic batching do in model serving?", "o": ["Groups requests that arrive close together into one batch to raise GPU throughput", "Changes the training batch size each epoch", "Splits a request into many", "Caches responses forever"], "a": 0, "e": "Batching uses the GPU's parallelism better at the cost of a small, configurable queueing delay.", "l": 2, "t": "MLOps & deployment"}, {"q": "How does quantisation-aware training (QAT) differ from post-training quantisation?", "o": ["QAT simulates quantisation during training so the model adapts, usually keeping more accuracy", "QAT needs no training", "QAT only works for FP64", "There is no difference"], "a": 0, "e": "Fake-quantise operations in the forward pass let weights compensate for rounding error.", "l": 2, "t": "MLOps & deployment"}, {"q": "What is QLoRA?", "o": ["Fine-tuning LoRA adapters on top of a frozen 4-bit quantised base model", "A quantum computing library", "A query language for models", "A loss function"], "a": 0, "e": "QLoRA uses 4-bit NF4 quantisation and paged optimizers, making it possible to fine-tune very large LLMs on a single GPU.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "Why do transformer decoders use a KV cache during text generation?", "o": ["To reuse past keys and values instead of recomputing them for every new token", "To store the training data", "To cache the tokenizer", "To save gradients"], "a": 0, "e": "Without the cache, each new token would recompute attention inputs for the whole prefix.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "What does FlashAttention improve?", "o": ["Speed and memory of exact attention, by reducing reads/writes to GPU memory", "Translation quality only", "Tokenisation speed", "Data augmentation"], "a": 0, "e": "It tiles the computation to stay in fast on-chip SRAM. Results match standard attention; only the IO pattern changes.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "What is Hugging Face Accelerate for?", "o": ["Running the same PyTorch training code on CPU, single/multi-GPU or TPU with minimal changes", "Compressing images", "Serving REST APIs", "Labelling text"], "a": 0, "e": "Accelerate wraps device placement, distributed setup and mixed precision behind a small API.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "What does a model registry (e.g. in MLflow) provide?", "o": ["A versioned catalogue of models with stages or aliases such as staging and production", "GPU drivers", "A dataset labelling interface", "A tokenizer"], "a": 0, "e": "Registries track lineage, who promoted which version, and what is deployed, which is important for audit and rollback.", "l": 2, "t": "MLOps & deployment"}, {"q": "What is data drift in production ML?", "o": ["A change in the input data distribution compared with training data", "A memory leak", "A bug in the optimizer", "Randomly shuffled labels"], "a": 0, "e": "Drift degrades accuracy silently, so monitoring feature distributions is a core MLOps task.", "l": 2, "t": "MLOps & deployment"}, {"q": "What is DVC (Data Version Control) used for?", "o": ["Versioning datasets and models alongside Git", "Visualising confusion matrices", "Running Jupyter", "Distributed training"], "a": 0, "e": "DVC stores large files in remote storage while Git tracks small pointer files and pipeline definitions.", "l": 2, "t": "MLOps & deployment"}, {"q": "What problem does a feature store mainly solve?", "o": ["Serving consistent, reusable features to both training and online inference", "Storing model weights", "Tuning hyperparameters", "Writing CUDA kernels"], "a": 0, "e": "Using one definition for every feature prevents training-serving skew and duplicated feature engineering.", "l": 2, "t": "MLOps & deployment"}, {"q": "What is training-serving skew?", "o": ["A mismatch between how features are computed in training and in production", "Training on a GPU and serving on a CPU", "Using different random seeds", "A long-tailed label distribution"], "a": 0, "e": "For example, if training scales income with one formula and the live API uses another, predictions go wrong.", "l": 2, "t": "MLOps & deployment"}, {"q": "What is a key limitation of torch.jit.trace compared with torch.jit.script?", "o": ["Tracing records the ops run for one example input, so data-dependent control flow is lost", "Tracing cannot export models", "Tracing only works on CPUs", "Scripting is always slower"], "a": 0, "e": "If an if-branch depends on tensor values, trace freezes whichever path the example input took.", "l": 2, "t": "PyTorch"}, {"q": "What does set_output(transform='pandas') do in recent scikit-learn versions?", "o": ["Makes transformers return Pandas DataFrames with column names", "Saves output to Excel", "Converts models to Pandas", "Disables NumPy"], "a": 0, "e": "It keeps feature names through pipelines, which makes debugging and feature importance much easier.", "l": 2, "t": "scikit-learn"}, {"q": "How is permutation importance calculated?", "o": ["By measuring how much the model's score drops when one feature's values are shuffled", "By counting tree splits", "By reading the model's coefficients", "By training without labels"], "a": 0, "e": "It is model-agnostic and computed on held-out data. Correlated features can share or hide each other's importance.", "l": 2, "t": "scikit-learn"}, {"q": "What is Optuna?", "o": ["A hyperparameter optimisation framework with efficient samplers (e.g. TPE) and trial pruning", "A deep learning framework", "A data-cleaning tool", "A GPU monitoring tool"], "a": 0, "e": "Optuna's define-by-run API builds search spaces dynamically, and pruning stops unpromising trials early.", "l": 2, "t": "MLOps & deployment"}, {"q": "Ray Tune is part of which distributed computing framework?", "o": ["Ray", "Spark", "Dask", "Hadoop"], "a": 0, "e": "Ray scales Python workloads. Tune handles distributed hyperparameter search, and Ray Serve handles model serving.", "l": 2, "t": "MLOps & deployment"}, {"q": "In Hugging Face Transformers, what does device_map='auto' do when loading a large model?", "o": ["Spreads model layers across available GPUs (and CPU if needed) automatically", "Picks the fastest tokenizer", "Downloads the model to every device", "Enables training mode"], "a": 0, "e": "It relies on Accelerate to place layers so a model too big for one GPU can still run inference.", "l": 2, "t": "Hugging Face & NLP"}, {"q": "What is tensor parallelism?", "o": ["Splitting individual layers' weight matrices across multiple GPUs", "Running the same model copy on each GPU with different data", "Putting different layers on different GPUs", "Using several CPUs to load data"], "a": 0, "e": "Used in Megatron-LM style training, each GPU computes part of every matrix multiply and partial results are combined.", "l": 2, "t": "Scaling & JAX"}, {"q": "What is pipeline parallelism?", "o": ["Putting groups of layers on different GPUs and streaming micro-batches through them", "Splitting each matrix across GPUs", "Copying the full model to each GPU", "Running preprocessing in parallel"], "a": 0, "e": "Micro-batching keeps all stages busy and reduces idle 'bubble' time.", "l": 2, "t": "Scaling & JAX"}, {"q": "What does label smoothing do?", "o": ["Replaces hard 0/1 targets with slightly softened values to reduce over-confidence", "Removes noisy labels", "Sorts labels alphabetically", "Converts labels to one-hot"], "a": 0, "e": "With smoothing 0.1, the true class gets about 0.9 and the remaining probability is spread over the other classes. PyTorch supports it via CrossEntropyLoss(label_smoothing=0.1).", "l": 2, "t": "ML & DL concepts"}, {"q": "Focal loss is designed to:", "o": ["Down-weight easy examples so training focuses on hard, often minority-class, examples", "Speed up data loading", "Replace the optimizer", "Normalise images"], "a": 0, "e": "Introduced for dense object detection (RetinaNet), it adds a (1 - p)^gamma factor to cross-entropy.", "l": 2, "t": "ML & DL concepts"}, {"q": "Which of these is NOT a typical fix for a 'CUDA out of memory' error?", "o": ["Increasing the batch size", "Reducing the batch size", "Using mixed precision", "Using gradient accumulation or checkpointing"], "a": 0, "e": "A larger batch needs more memory. The other options all reduce peak GPU memory use.", "l": 2, "t": "Scaling & JAX"}];
+const LV=["Basic","Intermediate","Advanced"],LC=["var(--l0)","var(--l1)","var(--l2)"],L="ABCD",K="aimlmcq2.";
+const TOPICS=["TensorFlow & Keras","PyTorch","scikit-learn","Hugging Face & NLP","ML & DL concepts","Data stack & tools","Boosting","MLOps & deployment","Scaling & JAX"];
+const TC={"TensorFlow & Keras":"#ff8f1f","PyTorch":"#ee4c2c","scikit-learn":"#3499cd","Hugging Face & NLP":"#e0a800","ML & DL concepts":"#7a5af8","Data stack & tools":"#1aa39a","Boosting":"#2f6bff","MLOps & deployment":"#0a8a4c","Scaling & JAX":"#c2185b"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(K+k)}catch(e){}}};
+const ss={get(){try{return JSON.parse(sessionStorage.getItem(K+"sess")||"null")}catch(e){return null}},set(v){try{sessionStorage.setItem(K+"sess",JSON.stringify(v))}catch(e){}},del(){try{sessionStorage.removeItem(K+"sess")}catch(e){}}};
+const SHEET=!!CONFIG.SHEET_URL,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let U=null,cfg={lv:"all",n:25,mode:"practice",tops:new Set(TOPICS)},S=null,tick=null,rvF="all";
+
+function show(v){["vLogin","vStart","vQuiz","vRes","vAdmin"].forEach(x=>$(x).classList.toggle("hide",x!==v));$("appbar").classList.toggle("hide",v==="vLogin"||v==="vQuiz");window.scrollTo(0,0)}
+function seg(id,cb){const el=$(id);el.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;el.querySelectorAll("button[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.v)})}
+const fmtD=d=>new Date(d).toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const norm=s=>String(s||"").trim().toLowerCase();
+const mmss=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+const pcol=p=>p>=CONFIG.PASS_MARK?"var(--ok)":p>=40?"#e0a800":"var(--bad)";
+
+/* ---------- login ---------- */
+$("gTicks").innerHTML=Array.from({length:41},(_,i)=>{const a=Math.PI*(1-i/40),big=i%5===0,r1=big?160:168,r2=178;return '<path d="M'+(280+r1*Math.cos(a)).toFixed(1)+' '+(210-r1*Math.sin(a)).toFixed(1)+'L'+(280+r2*Math.cos(a)).toFixed(1)+' '+(210-r2*Math.sin(a)).toFixed(1)+'" stroke="'+(big?"#dfe2e6":"#5b6068")+'" stroke-width="'+(big?2:1.2)+'"/>'}).join("");
+$("tiles").innerHTML=TOPICS.map((t,i)=>'<span style="animation-delay:'+(i*60)+'ms"><i style="background:'+TC[t]+'"></i>'+esc(t)+'</span>').join("");
+$("modeNote").textContent=SHEET?"Your registration and results go to the trainer's results sheet.":"Registration and results are saved in this browser only.";
+function tab(a){$("tabS").setAttribute("aria-selected",!a);$("tabA").setAttribute("aria-selected",a);$("fStudent").classList.toggle("hide",a);$("fAdmin").classList.toggle("hide",!a)}
+$("tabS").addEventListener("click",()=>tab(false));$("tabA").addEventListener("click",()=>tab(true));
+const last=ls.get("last",null);if(last){$("lName").value=last.name;$("lMail").value=last.roll}
+$("fStudent").addEventListener("submit",e=>{e.preventDefault();
+  const name=$("lName").value.trim().replace(/\s+/g," "),roll=$("lMail").value.trim().toLowerCase();
+  if(name.length<2||!/\s|^\S{3,}$/.test(name)){$("sErr").textContent="Enter your full name.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(roll)){$("sErr").textContent="Enter a valid email address.";return}
+  $("sErr").textContent="";ls.set("last",{name,roll});
+  const cands=ls.get("cands",[]);if(!cands.some(c=>c.email===roll)){const c={type:"register",name,email:roll,at:new Date().toISOString()};cands.push(c);ls.set("cands",cands);if(SHEET)postSheet(c).catch(()=>{})}
+  U={role:"student",name,roll};ss.set(U);enter()});
+$("fAdmin").addEventListener("submit",async e=>{e.preventDefault();const pw=$("lPw").value;$("aErr").textContent="";
+  if(SHEET){$("aBtn").disabled=true;$("aBtn").textContent="Checking…";
+    try{const r=await getSheet("results",{key:pw});if(!r.ok)throw new Error(r.error||"Wrong admin password");adminRows=r.rows;adminCands=r.cands||[]}catch(err){$("aErr").textContent=String(err.message||err);$("aBtn").disabled=false;$("aBtn").textContent="Open dashboard";return}
+    $("aBtn").disabled=false;$("aBtn").textContent="Open dashboard";
+  }else if(pw!==CONFIG.ADMIN_PASSWORD){$("aErr").textContent="Wrong admin password.";return}
+  $("lPw").value="";U={role:"admin",key:pw};ss.set(U);enter()});
+$("logoutBtn").addEventListener("click",()=>{clearInterval(tick);ss.del();U=null;adminRows=null;adminCands=null;tab(false);show("vLogin")});
+function enter(){
+  $("whoTxt").innerHTML=U.role==="admin"?"<b>Admin</b>":"<b>"+esc(U.name)+"</b> · "+esc(U.roll);
+  if(U.role==="admin"){openAdmin();return}
+  $("hello").textContent="Hi "+U.name.split(" ")[0]+", ready for a round?";
+  const run=ls.get("run."+norm(U.roll),null);$("resumeBox").classList.toggle("hide",!(run&&!run.done));
+  flushPending();renderHist();updatePool();show("vStart");
+}
+
+/* ---------- sheet ---------- */
+async function getSheet(action,p){const u=new URL(CONFIG.SHEET_URL);u.searchParams.set("action",action);for(const k in p)u.searchParams.set(k,p[k]);
+  const r=await fetch(u.toString());if(!r.ok)throw new Error("Results sheet not reachable ("+r.status+")");return r.json()}
+async function postSheet(rec){await fetch(CONFIG.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)})}
+async function flushPending(){if(!SHEET)return;const all=ls.get("attempts",[]);let ch=false;
+  for(const a of all)if(a.pending){try{await postSheet(a);a.pending=false;ch=true}catch(e){}}
+  if(ch)ls.set("attempts",all)}
+
+/* ---------- student home ---------- */
+$("topSeg").innerHTML=TOPICS.map(t=>'<button type="button" data-t="'+esc(t)+'" aria-pressed="true" style="--c:'+TC[t]+'"><i></i>'+esc(t)+'</button>').join("");
+$("topSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;
+  if(cfg.tops.has(t)){if(cfg.tops.size===1)return;cfg.tops.delete(t)}else cfg.tops.add(t);b.setAttribute("aria-pressed",cfg.tops.has(t));updatePool()});
+$("topAll").addEventListener("click",()=>{cfg.tops=new Set(TOPICS);$("topSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","true"));updatePool()});
+seg("lvSeg",v=>{cfg.lv=v;updatePool()});
+seg("cntSeg",v=>{cfg.n=+v;updatePool()});
+seg("modeSeg",v=>{cfg.mode=v;updatePool()});
+seg("rvSeg",v=>{rvF=v;renderReview()});
+const poolIds=()=>Q.map((q,i)=>i).filter(i=>(cfg.lv==="all"||Q[i].l==+cfg.lv)&&cfg.tops.has(Q[i].t));
+function updatePool(){const p=poolIds().length,n=cfg.n?Math.min(cfg.n,p):p;
+  $("pool").textContent=n+" question"+(n===1?"":"s")+" drawn at random from "+p+" matching"+(cfg.mode==="exam"?" · "+mmss(n*CONFIG.SECONDS_PER_QUESTION)+" on the clock":"");
+  $("examHint").textContent="Countdown ("+CONFIG.SECONDS_PER_QUESTION+"s per question), answers after submit";
+  $("goBtn").disabled=!p;$("goBtn").textContent="Start "+n+"-question test"}
+async function renderHist(){
+  const mine=new Map();ls.get("attempts",[]).filter(a=>norm(a.roll)===norm(U.roll)).forEach(a=>mine.set(a.id,a));
+  const paint=()=>{const arr=[...mine.values()].sort((a,b)=>new Date(b.at)-new Date(a.at));
+    const n=arr.length,best=n?Math.max(...arr.map(a=>+a.pct)):0,avg=n?Math.round(arr.reduce((s,a)=>s+ +a.pct,0)/n):0;
+    const pts=arr.slice(0,12).reverse().map(a=>+a.pct);
+    let sp="";if(pts.length>1){const w=300,h=46;sp='<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-label="Recent scores"><polyline fill="none" stroke="#ff4f00" stroke-width="2.5" vector-effect="non-scaling-stroke" points="'+pts.map((p,i)=>(i/(pts.length-1)*w).toFixed(1)+","+(h-4-p/100*(h-8)).toFixed(1)).join(" ")+'"/></svg>'}
+    $("hstats").innerHTML='<div><b>'+n+'</b><span>Attempts</span></div><div><b>'+(n?best+"%":"–")+'</b><span>Best score</span></div><div><b>'+(n?avg+"%":"–")+'</b><span>Average</span></div>'+sp;
+    $("myHist").innerHTML=n?arr.slice(0,10).map(a=>'<div class="hr"><div class="dot" style="background:'+pcol(+a.pct)+'">'+esc(a.pct)+'</div><div>'+esc(a.section)+' · '+esc(a.mode)+'<br><span>'+esc(fmtD(a.at))+'</span></div><b>'+esc(a.score)+'/'+esc(a.total)+'</b></div>').join(""):'<p class="empty">No attempts yet. Your scores will show up here.</p>'};
+  paint();
+  if(SHEET){try{const r=await getSheet("mine",{email:U.roll});if(r.ok){r.rows.map(rowObj).forEach(a=>mine.set(a.id,a));paint()}}catch(e){}}
+}
+
+/* ---------- quiz ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(ids,mode,label){
+  const perm={};ids.forEach(i=>perm[i]=shuffle([0,1,2,3]));
+  S={ids:shuffle(ids.slice()),perm,mode,label,ans:{},flag:{},cur:0,start:Date.now(),limit:mode==="exam"?ids.length*CONFIG.SECONDS_PER_QUESTION:0,done:false};
+  saveRun();openQuiz();
+}
+const saveRun=()=>ls.set("run."+norm(U.roll),S);
+$("setup").addEventListener("submit",e=>{e.preventDefault();
+  const p=shuffle(poolIds()),n=cfg.n?Math.min(cfg.n,p.length):p.length;if(!n)return;
+  const lab=(cfg.lv==="all"?"Mixed":LV[+cfg.lv])+(cfg.tops.size<TOPICS.length?" (topics)":"");
+  begin(p.slice(0,n),cfg.mode,lab)});
+$("resumeBtn").addEventListener("click",()=>{S=ls.get("run."+norm(U.roll),null);if(S)openQuiz()});
+
+function openQuiz(){
+  show("vQuiz");
+  $("rTimeBox").classList.toggle("hide",S.mode!=="exam");$("rScoreBox").classList.toggle("hide",S.mode==="exam");$("rStreakBox").classList.toggle("hide",S.mode==="exam");
+  $("legend").innerHTML=(S.mode==="exam"?'<span><i style="background:var(--ink)"></i>Answered</span>':'<span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--bad)"></i>Wrong</span>')+'<span><i style="background:var(--acc)"></i>Marked</span>';
+  clearInterval(tick);if(S.mode==="exam"){tick=setInterval(clock,1000);clock()}
+  render(true);
+}
+const left=()=>Math.max(0,S.limit-Math.floor((Date.now()-S.start)/1000));
+function clock(){const t=left();$("rTime").textContent=mmss(t);$("tRing").setAttribute("stroke-dashoffset",(56.5*(1-t/S.limit)).toFixed(1));$("rTimeBox").classList.toggle("low",t<120);if(t<=0){clearInterval(tick);finish()}}
+function st(i){const a=S.ans[i];if(a==null)return"";if(S.mode==="exam")return"a";return a===Q[i].a?"ok":"bad"}
+function render(fresh,popped){
+  const i=S.ids[S.cur],q=Q[i],a=S.ans[i],rev=S.mode==="practice"&&a!=null,pm=S.perm[i]||[0,1,2,3];
+  const card=$("qCard");card.style.setProperty("--c",LC[q.l]);
+  if(fresh){card.classList.remove("anim");void card.offsetWidth;card.classList.add("anim")}
+  $("qNum").textContent="Question "+(S.cur+1)+" of "+S.ids.length;
+  $("qLvl").textContent=LV[q.l];$("qLvl").style.setProperty("--c",LC[q.l]);
+  $("qTop").innerHTML='<i style="width:8px;height:8px;border-radius:50%;background:'+TC[q.t]+'"></i>'+esc(q.t);
+  $("qText").textContent=q.q;
+  $("opts").innerHTML=pm.map((k,pos)=>{let c="opt";if(rev){if(k===q.a)c+=" ok"+(popped?" pop":"");else if(k===a)c+=" bad"}else if(k===a)c+=" sel";
+    return '<button type="button" class="'+c+'" data-k="'+k+'"'+(rev?" disabled":"")+'><span class="k">'+L[pos]+'</span><span class="t">'+esc(q.o[k])+'</span></button>'}).join("");
+  const ex=$("exp");
+  if(rev){const good=a===q.a;ex.className="exp "+(good?"good":"poor");ex.innerHTML="<b>"+(good?"Correct!":"Not quite. Answer: "+L[pm.indexOf(q.a)]+") "+esc(q.o[q.a]))+"</b>"+esc(q.e)}else ex.className="exp hide";
+  $("flagBtn").setAttribute("aria-pressed",!!S.flag[i]);$("flagBtn").textContent=S.flag[i]?"Marked":"Mark for review";
+  $("prevBtn").disabled=S.cur===0;$("nextBtn").textContent=S.cur===S.ids.length-1?"Finish":"Next →";
+  $("clearBtn").classList.toggle("hide",S.mode!=="exam"||a==null);
+  $("grid").innerHTML=S.ids.map((qi,n)=>'<button type="button" data-n="'+n+'" class="'+st(qi)+(S.flag[qi]?" fl":"")+(n===S.cur?" cur":"")+'" aria-label="Question '+(n+1)+'">'+(n+1)+'</button>').join("");
+  $("ticks").innerHTML=S.ids.map(qi=>'<i class="'+st(qi)+'"></i>').join("");
+  $("ptr").style.left="calc("+((S.cur+.5)/S.ids.length*100)+"% - 1.5px)";
+  $("rPos").textContent=(S.cur+1)+"/"+S.ids.length;$("rAns").textContent=Object.keys(S.ans).length;
+  $("rScore").textContent=S.ids.filter(qi=>S.ans[qi]===Q[qi].a).length;
+  if(S.mode==="practice"){const s=S.streak||0;$("rStreak").textContent=s;$("rStreakBox").classList.toggle("hot",s>=3)}
+  saveRun();
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!b.disabled)pick(+b.dataset.k)});
+function pick(k){const i=S.ids[S.cur];if(S.mode==="practice"&&S.ans[i]!=null)return;S.ans[i]=k;if(S.mode==="practice")S.streak=k===Q[i].a?(S.streak||0)+1:0;render(false,true)}
+function pickPos(pos){const i=S.ids[S.cur];pick((S.perm[i]||[0,1,2,3])[pos])}
+function go(n){if(n<0||n>=S.ids.length)return;S.cur=n;render(true);if(innerWidth<900)$("qCard").scrollIntoView({block:"start"})}
+$("prevBtn").addEventListener("click",()=>go(S.cur-1));
+$("nextBtn").addEventListener("click",()=>S.cur===S.ids.length-1?askSubmit():go(S.cur+1));
+$("clearBtn").addEventListener("click",()=>{delete S.ans[S.ids[S.cur]];render()});
+$("flagBtn").addEventListener("click",()=>{const i=S.ids[S.cur];S.flag[i]=!S.flag[i];render()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.n)});
+$("submitBtn").addEventListener("click",askSubmit);
+$("quitBtn").addEventListener("click",()=>ask("Leave this test?","Your progress is saved in this browser, so you can resume it from your home page.","Leave",()=>{clearInterval(tick);enter()}));
+document.addEventListener("keydown",e=>{if($("vQuiz").classList.contains("hide")||!$("dlg").classList.contains("hide")||/INPUT|SELECT/.test(e.target.tagName))return;
+  const k=e.key.toUpperCase();if(k.length===1&&"ABCD".includes(k))pickPos("ABCD".indexOf(k));else if(e.key==="ArrowRight")go(S.cur+1);else if(e.key==="ArrowLeft")go(S.cur-1);else if(k==="F")$("flagBtn").click()});
+
+let onYes=null;
+function ask(t,p,yes,cb,noCancel){$("dlgT").textContent=t;$("dlgP").textContent=p;$("dlgYes").textContent=yes;$("dlgNo").classList.toggle("hide",!!noCancel);onYes=cb;$("dlg").classList.remove("hide");$("dlgYes").focus()}
+$("dlgNo").addEventListener("click",()=>$("dlg").classList.add("hide"));
+$("dlgYes").addEventListener("click",()=>{$("dlg").classList.add("hide");if(onYes)onYes()});
+function askSubmit(){const un=S.ids.length-Object.keys(S.ans).length,fl=S.ids.filter(i=>S.flag[i]).length;
+  ask("Submit your test?",(un?un+" question"+(un>1?"s are":" is")+" unanswered. ":"All questions answered. ")+(fl?fl+" marked for review. ":"")+"You can't change answers after submitting.","Submit",finish)}
+function confetti(){if(RM)return;const c=$("confetti"),cols=["#ff4f00","#12a37a","#2f6bff","#e0a800","#ee4c2c","#7a5af8"];
+  c.innerHTML=Array.from({length:90},()=>'<i style="left:'+(Math.random()*100)+'%;background:'+cols[Math.floor(Math.random()*cols.length)]+';--dx:'+(Math.random()*200-100)+'px;--r:'+(Math.random()*720-360)+'deg;animation-delay:'+(Math.random()*.5)+'s"></i>').join("");
+  setTimeout(()=>c.innerHTML="",3200)}
+function bars(rows){return rows.map(r=>'<div class="br"><span>'+esc(r.name)+'</span><div class="tr"><i data-w="'+r.p+'" style="--c:'+r.c+'"></i></div><b>'+r.v+'</b></div>').join("")}
+function grow(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tr i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%")))}
+
+async function finish(){
+  clearInterval(tick);if(S.done)return;S.done=true;S.end=Date.now();saveRun();
+  const tot=S.ids.length,ok=S.ids.filter(i=>S.ans[i]===Q[i].a).length,skip=S.ids.filter(i=>S.ans[i]==null).length,bad=tot-ok-skip,pct=Math.round(ok/tot*100);
+  const secBy=[0,1,2].map(l=>{const ids=S.ids.filter(i=>Q[i].l===l);return ids.length?ids.filter(i=>S.ans[i]===Q[i].a).length+"/"+ids.length:""});
+  const secs=Math.round((S.end-S.start)/1000);
+  const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date(S.end).toISOString(),name:U.name,roll:U.roll,section:S.label,mode:S.mode==="exam"?"Timed exam":"Practice",score:ok,total:tot,pct,basic:secBy[0],inter:secBy[1],adv:secBy[2],secs,
+    answers:S.ids.slice().sort((a,b)=>a-b).map(i=>(i+1)+(S.ans[i]==null?"-":L[S.ans[i]])).join(" ")};
+  const all=ls.get("attempts",[]);all.push(rec);ls.set("attempts",all);
+  const pass=pct>=CONFIG.PASS_MARK,g=pct>=85?"Distinction":pct>=70?"Merit":pass?"Pass":"Keep practising";
+  $("badge").textContent=g;$("badge").style.background=pass?"#12a37a":"#3a3f47";$("badge").style.color="#fff";
+  $("rHead").textContent=pct>=85?"Outstanding work!":pct>=70?"Great job!":pass?"You passed!":"Good effort, let's go again";
+  $("who").textContent=U.name+" · "+U.roll+" · "+S.label+" · "+rec.mode+" · "+fmtD(S.end);
+  $("dPct").textContent=pct+"%";$("dSc").textContent=ok+" of "+tot+" correct";
+  const arc=$("dArc");arc.style.stroke=pass?"#3ccf86":"#ff4f00";arc.style.transition="none";arc.setAttribute("stroke-dashoffset","540.4");
+  $("stats").innerHTML=[[ok,"Correct"],[bad,"Wrong"],[skip,"Skipped"],[Math.floor(secs/60)+"m "+(secs%60)+"s","Time"]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+  $("lvBars").innerHTML=bars([0,1,2].filter(l=>secBy[l]).map(l=>{const [c,n]=secBy[l].split("/").map(Number);return{name:LV[l],p:Math.round(c/n*100),v:secBy[l],c:LC[l]}}));
+  $("tpBars").innerHTML=bars(TOPICS.map(t=>{const ids=S.ids.filter(i=>Q[i].t===t);if(!ids.length)return null;const c=ids.filter(i=>S.ans[i]===Q[i].a).length;return{name:t,p:Math.round(c/ids.length*100),v:c+"/"+ids.length,c:TC[t]}}).filter(Boolean).sort((a,b)=>b.p-a.p));
+  rvF="all";$("rvSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="all"));
+  renderReview();show("vRes");grow();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.transition="";arc.setAttribute("stroke-dashoffset",(540.4*(1-pct/100)).toFixed(1))}));
+  if(pass)setTimeout(confetti,500);
+  const note=$("savedNote");
+  if(!SHEET){note.textContent="Result saved in this browser.";return}
+  note.textContent="Sending result to the trainer…";
+  try{await postSheet(rec);note.textContent="Result sent to the trainer's results sheet."}
+  catch(e){const a2=ls.get("attempts",[]);const f=a2.find(x=>x.id===rec.id);if(f)f.pending=true;ls.set("attempts",a2);note.textContent="Couldn't reach the results sheet. It will be sent next time you log in on this device."}
+}
+function renderReview(){
+  const rows=S.ids.map(i=>{const a=S.ans[i],k=a==null?"skip":a===Q[i].a?"ok":"bad";return{i,a,k}}).filter(r=>rvF==="all"||r.k===rvF);
+  $("rvList").innerHTML=rows.length?rows.map(({i,a,k},n)=>{const q=Q[i];
+    return '<div class="ri '+k+'"><div class="tg"><span class="chip" style="border-color:'+LC[q.l]+';color:'+LC[q.l]+'">'+LV[q.l]+'</span><span class="chip">'+esc(q.t)+'</span></div><h3>'+esc(q.q)+'</h3>'+
+    (k==="ok"?'<p class="c">✓ Your answer: '+esc(q.o[a])+'</p>':(k==="bad"?'<p class="y">✗ Your answer: '+esc(q.o[a])+'</p>':'<p class="e">Not answered</p>')+'<p class="c">Correct: '+esc(q.o[q.a])+'</p>')+
+    '<p class="e">'+esc(q.e)+'</p></div>'}).join(""):'<p class="empty">Nothing in this filter.</p>';
+}
+$("retryWrong").addEventListener("click",()=>{const ids=S.ids.filter(i=>S.ans[i]!==Q[i].a);if(!ids.length){ask("Nothing to retry","You answered every question correctly.","OK",null,true);return}begin(ids,S.mode,"Retry")});
+$("retryNew").addEventListener("click",()=>$("setup").requestSubmit());
+$("homeBtn").addEventListener("click",enter);
+
+/* ---------- admin ---------- */
+const COLS=[["at","Submitted"],["name","Name"],["roll","Email"],["section","Test"],["mode","Mode"],["pct","Score",1],["basic","Basic",1],["inter","Interm.",1],["adv","Adv.",1],["secs","Time",1]];
+let adminRows=null,adminCands=null,sortK="at",sortD=-1;
+function rowObj(r){if(!Array.isArray(r))return r;const [at,name,roll,section,mode,score,total,pct,basic,inter,adv,secs,answers,id]=r;return{at,name:String(name),roll:String(roll),section:String(section),mode,score:+score,total:+total,pct:+pct,basic:String(basic||""),inter:String(inter||""),adv:String(adv||""),secs:+secs,answers:String(answers||""),id:String(id)}}
+async function openAdmin(){show("vAdmin");
+  $("aClear").classList.toggle("hide",SHEET);
+  $("aSrc").textContent=SHEET?"Live from the Google results sheet.":"Showing results taken in this browser only. Connect a Google Sheet (see README) to collect results from every device.";
+  if(SHEET&&!adminRows){$("aBody").innerHTML='<tr><td colspan="10">Loading…</td></tr>';
+    try{const r=await getSheet("results",{key:U.key});if(!r.ok)throw new Error(r.error);adminRows=r.rows;adminCands=r.cands||[]}catch(e){$("aBody").innerHTML='<tr><td colspan="10">Could not load results: '+esc(e.message)+'</td></tr>';return}}
+  drawAdmin();
+}
+const data=()=>(SHEET?(adminRows||[]):ls.get("attempts",[])).map(rowObj);
+function filtered(){const q=norm($("aQ").value),s=$("aSec").value,m=$("aMode").value;
+  return data().filter(r=>(!q||norm(r.name).includes(q)||norm(r.roll).includes(q))&&(!s||String(r.section).startsWith(s))&&(!m||r.mode===m))}
+function parseAns(r,cb){String(r.answers).split(" ").forEach(t=>{const m=/^(\d+)([A-D-])$/.exec(t);if(!m)return;const i=+m[1]-1;if(!Q[i])return;cb(i,m[2]!=="-"&&L.indexOf(m[2])===Q[i].a)})}
+function drawAdmin(){
+  const rows=filtered();
+  const frac=v=>{const [a,b]=String(v).split("/");return b?a/b:-1};
+  const sv=r=>sortK==="at"?new Date(r.at).getTime():["pct","secs"].includes(sortK)?+r[sortK]:["basic","inter","adv"].includes(sortK)?frac(r[sortK]):norm(r[sortK]);
+  rows.sort((a,b)=>{const x=sv(a),y=sv(b);return(x>y?1:x<y?-1:0)*sortD});
+  const n=rows.length,stu=new Set(rows.map(r=>norm(r.roll))).size,avg=n?Math.round(rows.reduce((s,r)=>s+ +r.pct,0)/n):0,pass=n?Math.round(rows.filter(r=>+r.pct>=CONFIG.PASS_MARK).length/n*100):0;
+  const reg=new Set((SHEET?(adminCands||[]):ls.get("cands",[]).map(c=>c.email)).map(norm));rows.forEach(r=>reg.add(norm(r.roll)));
+  $("aKpi").innerHTML=[[reg.size,"Registered candidates","var(--ink)"],[stu,"Candidates who attempted","var(--l1)"],[n,"Attempts","#7a5af8"],[n?avg+"%":"–","Average score","var(--acc)"],[n?pass+"%":"–","Pass rate (≥"+CONFIG.PASS_MARK+"%)","var(--l0)"]].map(k=>'<div style="--c:'+k[2]+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("");
+  $("aHead").innerHTML=COLS.map(c=>'<th'+(c[2]?' class="n"':'')+'><button type="button" data-k="'+c[0]+'">'+c[1]+(sortK===c[0]?(sortD>0?" ↑":" ↓"):"")+'</button></th>').join("");
+  $("aBody").innerHTML=n?rows.map(r=>'<tr><td>'+esc(fmtD(r.at))+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.roll)+'</td><td>'+esc(r.section)+'</td><td>'+esc(r.mode)+'</td><td class="n">'+esc(r.score)+'/'+esc(r.total)+' <span class="pf '+(+r.pct>=CONFIG.PASS_MARK?"p":"f")+'">'+esc(r.pct)+'%</span></td><td class="n">'+esc(r.basic||"–")+'</td><td class="n">'+esc(r.inter||"–")+'</td><td class="n">'+esc(r.adv||"–")+'</td><td class="n">'+Math.floor(r.secs/60)+'m '+(r.secs%60)+'s</td></tr>').join(""):'<tr><td colspan="10" class="empty">No attempts match.</td></tr>';
+  const seen=new Array(Q.length).fill(0),miss=new Array(Q.length).fill(0),tS={},tC={};
+  rows.forEach(r=>parseAns(r,(i,good)=>{seen[i]++;if(!good)miss[i]++;const t=Q[i].t;tS[t]=(tS[t]||0)+1;if(good)tC[t]=(tC[t]||0)+1}));
+  $("aTop").innerHTML=Object.keys(tS).length?bars(TOPICS.filter(t=>tS[t]).map(t=>{const p=Math.round((tC[t]||0)/tS[t]*100);return{name:t,p,v:p+"%",c:TC[t]}}).sort((a,b)=>a.p-b.p)):'<p class="empty">No data yet.</p>';
+  const top=seen.map((s,i)=>({i,s,p:s?miss[i]/s:0})).filter(x=>x.s&&x.p>0).sort((a,b)=>b.p-a.p||b.s-a.s).slice(0,10);
+  $("aMiss").innerHTML=top.length?top.map(x=>'<li><span>'+esc(Q[x.i].q)+'</span><b>'+Math.round(x.p*100)+'%</b><div class="tr"><i style="width:'+Math.round(x.p*100)+'%"></i></div></li>').join(""):'<li class="empty">No missed questions yet.</li>';
+  grow();
+}
+$("aHead").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(sortK===b.dataset.k)sortD*=-1;else{sortK=b.dataset.k;sortD=b.dataset.k==="at"?-1:1}drawAdmin()});
+["aQ","aSec","aMode"].forEach(id=>$(id).addEventListener("input",drawAdmin));
+$("aRefresh").addEventListener("click",()=>{adminRows=null;adminCands=null;openAdmin()});
+function csv(){const H=["Submitted","Name","Email","Test","Mode","Score","Total","Percent","Basic","Intermediate","Advanced","Time (s)","Answers"];
+  const c=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  return [H.join(",")].concat(filtered().map(r=>[fmtD(r.at),r.name,r.roll,r.section,r.mode,r.score,r.total,r.pct,r.basic,r.inter,r.adv,r.secs,r.answers].map(c).join(","))).join("\n")}
+function flash(b,t){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)}
+$("aCsv").addEventListener("click",e=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv()],{type:"text/csv"}));a.download="mcq-results-"+new Date().toLocaleDateString("en-CA")+".csv";document.body.appendChild(a);a.click();a.remove();flash(e.currentTarget,"Downloaded")}catch(err){flash(e.currentTarget,"Use Copy CSV")}});
+$("aCopy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(csv());flash(b,"Copied")}catch(err){flash(b,"Copy not allowed")}});
+$("aClear").addEventListener("click",()=>ask("Clear all results on this device?","This permanently removes every registration and attempt stored in this browser. Download a CSV first if you need it.","Clear results",()=>{ls.del("attempts");ls.del("cands");drawAdmin()}));
+
+/* ---------- boot ---------- */
+U=ss.get();if(U)enter();else show("vLogin");
+}
+</script>
+</body>
+</html>
